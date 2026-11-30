@@ -1,0 +1,1 @@
+Descomprime el ZIP y abre la carpeta en tu IDE. Ejecuta Principal.java. Para comprobar el proyecto, ejecuta PruebasProyecto.java. Completa los datos del estudiante en README.md antes de entregar. Sube la carpeta completa al repositorio GitHub.

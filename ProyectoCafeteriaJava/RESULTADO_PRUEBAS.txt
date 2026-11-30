@@ -1,0 +1,6 @@
+[OK] Singleton
+[OK] Factory Method
+[OK] Abstract Factory
+[OK] Builder
+[OK] Prototype
+Todas las pruebas finalizaron correctamente.
