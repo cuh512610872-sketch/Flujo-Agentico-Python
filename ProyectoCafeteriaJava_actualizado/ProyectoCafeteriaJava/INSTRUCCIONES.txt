@@ -1,0 +1,15 @@
+INSTRUCCIONES PARA EJECUTAR EN WINDOWS (POWERSHELL)
+
+1. Abre esta carpeta en Visual Studio Code.
+2. Abre Terminal > New Terminal.
+3. Ejecuta:
+   New-Item -ItemType Directory -Force -Path salida
+4. Compila:
+   javac -encoding UTF-8 -d salida (Get-ChildItem -Path .\src\main\java -Recurse -Filter *.java | ForEach-Object FullName)
+5. Ejecuta:
+   java -cp salida mx.cafeteria.principal.Principal
+6. Selecciona la opción 6 para consultar la configuración Singleton.
+
+Para ejecutar las pruebas:
+   javac -encoding UTF-8 -d salida (Get-ChildItem -Path .\src\main\java, .\src\test\java -Recurse -Filter *.java | ForEach-Object FullName)
+   java -cp salida mx.cafeteria.PruebasProyecto
