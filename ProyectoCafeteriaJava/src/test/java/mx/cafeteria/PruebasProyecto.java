@@ -1,81 +1,71 @@
 package mx.cafeteria;
 
-import mx.cafeteria.singleton.*;
+import mx.cafeteria.singleton.ConfiguracionCafeteria;
+import mx.cafeteria.agente.AgenteCasosDeUso;
 import mx.cafeteria.factorymethod.*;
 import mx.cafeteria.abstractfactory.*;
 import mx.cafeteria.builder.*;
 import mx.cafeteria.prototype.*;
 
-/**
- * Pruebas básicas para comprobar el funcionamiento
- * de los cinco patrones creacionales del proyecto.
- */
+/** Pruebas manuales automatizadas mediante condiciones sencillas. */
 public class PruebasProyecto {
 
+    /** Ejecuta las pruebas de Factory Method y de los patrones conservados. */
     public static void main(String[] args) {
+        // Factory Method: cada fábrica debe producir el tipo de bebida esperado.
+        comprobar(new FabricaAmericano().crearBebida() instanceof CafeAmericano,
+                "Factory Method: fábrica de americano");
+        comprobar(new FabricaCapuchino().crearBebida() instanceof Capuchino,
+                "Factory Method: fábrica de capuchino");
+        comprobar(new FabricaChocolate().crearBebida() instanceof ChocolateCaliente,
+                "Factory Method: fábrica de chocolate");
 
-        // Prueba Singleton: comprueba que exista una sola instancia.
-        comprobar(
-            ConfiguracionCafeteria.getInstancia() == ConfiguracionCafeteria.getInstancia(),
-            "Singleton"
-        );
+        // El agente coordina la selección de fábrica a partir de la opción del menú.
+        AgenteCasosDeUso agente = new AgenteCasosDeUso();
+        comprobar(agente.crearBebidaSegunOpcion("1").getNombre().equals("Café americano"),
+                "Agente: selección de café americano");
+        comprobar(agente.crearBebidaSegunOpcion("2").getNombre().equals("Capuchino"),
+                "Agente: selección de capuchino");
+        comprobar(agente.crearBebidaSegunOpcion("3").getNombre().equals("Chocolate caliente"),
+                "Agente: selección de chocolate");
+        comprobar(agente.crearBebidaSegunOpcion("9") == null,
+                "Agente: rechazo de opción de bebida no válida");
 
-        // Prueba Factory Method: comprueba la creación de un capuchino.
-        comprobar(
-            new FabricaCapuchino().crearBebida().getNombre().equals("Capuchino"),
-            "Factory Method"
-        );
+        // Singleton se conserva como funcionalidad complementaria.
+        ConfiguracionCafeteria primera = ConfiguracionCafeteria.getInstancia();
+        ConfiguracionCafeteria segunda = ConfiguracionCafeteria.getInstancia();
+        comprobar(primera == segunda, "Singleton: una sola instancia");
+        comprobar(agente.obtenerResumenConfiguracion().contains("16.0%"),
+                "Singleton: consulta desde el agente");
 
-        // Prueba Abstract Factory: comprueba un producto del combo desayuno.
+        // Se comprueban también los otros patrones que ya formaban parte del proyecto.
         FabricaCombo fabrica = new FabricaDesayuno();
-
-        comprobar(
-            fabrica.crearAlimento().descripcion().equals("Sándwich de jamón"),
-            "Abstract Factory"
-        );
-
-        // Prueba Builder: construye una bebida personalizada paso a paso.
+        comprobar(fabrica.crearAlimento().descripcion().equals("Sándwich de jamón"),
+                "Abstract Factory");
         BebidaPersonalizada bebida = new ConstructorBebida()
-            .tipo("Latte")
-            .tamano("Grande")
-            .leche("Avena")
-            .extra("Vainilla")
-            .construir();
-
-        // Comprueba que la bebida conserve las características elegidas.
-        comprobar(
-            bebida.toString().contains("Latte")
+                .tipo("Latte")
+                .tamano("Grande")
+                .leche("Avena")
+                .extra("Vainilla")
+                .construir();
+        comprobar(bebida.toString().contains("Latte")
                 && bebida.toString().contains("Grande")
                 && bebida.toString().contains("Avena")
                 && bebida.toString().contains("Vainilla"),
-            "Builder"
-        );
-
-        // Prueba Prototype: comprueba que la copia pueda modificarse
-        // sin cambiar el producto original.
-        ProductoMenu original = new ProductoMenu("Muffin", 28);
-        ProductoMenu copia = (ProductoMenu) original.copiar();
-
+                "Builder: construye una bebida con sus cuatro características");
+        ProductoMenu producto = new ProductoMenu("Muffin", 28);
+        ProductoMenu copia = (ProductoMenu) producto.copiar();
         copia.cambiarNombre("Muffin especial");
-
-        comprobar(
-            !original.getNombre().equals(copia.getNombre()),
-            "Prototype"
-        );
+        comprobar(!producto.getNombre().equals(copia.getNombre()), "Prototype");
 
         System.out.println("Todas las pruebas finalizaron correctamente.");
     }
 
-    /**
-     * Muestra el resultado de cada prueba.
-     * Si una prueba falla, detiene el programa con un error.
-     */
-    private static void comprobar(boolean correcto, String nombre) {
-
+    /** Muestra el resultado y detiene las pruebas cuando una condición falla. */
+    private static void comprobar(boolean correcto, String nombrePrueba) {
         if (!correcto) {
-            throw new AssertionError("Falló: " + nombre);
+            throw new AssertionError("Falló: " + nombrePrueba);
         }
-
-        System.out.println("[OK] " + nombre);
+        System.out.println("[OK] " + nombrePrueba);
     }
 }
