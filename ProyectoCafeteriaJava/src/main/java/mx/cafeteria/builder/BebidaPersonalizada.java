@@ -1,20 +1,18 @@
 package mx.cafeteria.builder;
 
 /**
- * Representa el producto final creado mediante el patrón Builder.
+ * Producto terminado del patrón Builder.
  * Guarda las características de una bebida personalizada.
  */
 public class BebidaPersonalizada {
 
-    // Características de la bebida.
+    // Características que tendrá la bebida creada.
     private final String tipo;
     private final String tamano;
     private final String leche;
     private final String extra;
 
-    /**
-     * Constructor que recibe las características de la bebida.
-     */
+    /** Recibe los datos configurados por ConstructorBebida. */
     BebidaPersonalizada(String tipo, String tamano, String leche, String extra) {
         this.tipo = tipo;
         this.tamano = tamano;
@@ -22,9 +20,7 @@ public class BebidaPersonalizada {
         this.extra = extra;
     }
 
-    /**
-     * Muestra la información completa de la bebida personalizada.
-     */
+    /** Devuelve las características de la bebida en un solo texto. */
     @Override
     public String toString() {
         return "Tipo: " + tipo
