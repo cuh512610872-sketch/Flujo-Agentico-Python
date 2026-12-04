@@ -6,6 +6,7 @@ import mx.cafeteria.abstractfactory.*;
 import mx.cafeteria.builder.*;
 import mx.cafeteria.prototype.*;
 import mx.cafeteria.patronesextra.*;
+/** Pruebas sencillas de los doce patrones y de la coordinación del agente. */
 public class PruebasProyecto {
     public static void main(String[] args) {
         comprobar(ConfiguracionCafeteria.getInstancia() == ConfiguracionCafeteria.getInstancia(), "Singleton");
@@ -14,19 +15,30 @@ public class PruebasProyecto {
         BebidaPersonalizada bebida = new ConstructorBebida().tipo("Latte").tamano("Grande").leche("Avena").extra("Vainilla").construir();
         comprobar(bebida.toString().contains("Latte") && bebida.toString().contains("Avena"), "Builder");
         ProductoMenu original = new ProductoMenu("Muffin", 28);
-        comprobar(!original.getNombre().equals(((ProductoMenu) original.copiar()).getNombre()) == false, "Prototype");
+        ProductoMenu copia = (ProductoMenu) original.copiar();
+        copia.cambiarNombre("Muffin especial");
+        comprobar(original.getNombre().equals("Muffin") && copia.getNombre().equals("Muffin especial"), "Prototype: copia independiente");
         comprobar(new GestorPedidos(mensaje -> {}).getClass() != null, "Dependency Injection");
         comprobar(FabricaEstatica.crearCafeDelDia().contains("Café"), "Static Factory Method");
         comprobar(FabricaSimple.crear("americano").contains("americano"), "Simple Factory");
-        PiscinaPases piscina = new PiscinaPases(1); PasePedido pase = piscina.obtener(7);
-        comprobar(pase != null && pase.estaOcupado(), "Object Pool: asignación"); piscina.liberar(pase);
-        CatalogoProductos catalogo = new CatalogoProductos(); comprobar(!catalogo.estaCargado(), "Lazy Initialization: inicio diferido");
+        PiscinaPases piscina = new PiscinaPases(1);
+        PasePedido pase = piscina.obtener(7);
+        comprobar(pase != null && pase.estaOcupado(), "Object Pool: asignación");
+        piscina.liberar(pase);
+        comprobar(!pase.estaOcupado(), "Object Pool: liberación");
+        CatalogoProductos catalogo = new CatalogoProductos();
+        comprobar(!catalogo.estaCargado(), "Lazy Initialization: inicio diferido");
         comprobar(catalogo.obtenerProductos().size() == 4 && catalogo.estaCargado(), "Lazy Initialization: carga");
         comprobar(CajaSucursal.obtener("Centro") == CajaSucursal.obtener("Centro") && CajaSucursal.obtener("Norte") != CajaSucursal.obtener("Centro"), "Multiton");
-        LocalizadorServicios.registrarNotificaciones(mensaje -> {}); comprobar(LocalizadorServicios.obtenerNotificaciones() != null, "Service Locator");
-        AgenteCasosDeUso agente = new AgenteCasosDeUso(); comprobar("Capuchino".equals(agente.nombreBebida("2")), "Agente: selección de bebida");
+        LocalizadorServicios.registrarNotificaciones(mensaje -> {});
+        comprobar(LocalizadorServicios.obtenerNotificaciones() != null, "Service Locator");
+        AgenteCasosDeUso agente = new AgenteCasosDeUso();
+        comprobar("Capuchino".equals(agente.nombreBebida("2")), "Agente: selección de bebida");
         comprobar(agente.resumenConfiguracion().contains("16.0%"), "Agente: configuración");
         System.out.println("Todas las pruebas finalizaron correctamente.");
     }
-    private static void comprobar(boolean correcto, String nombre) { if (!correcto) throw new AssertionError("Falló: " + nombre); System.out.println("[OK] " + nombre); }
+    private static void comprobar(boolean correcto, String nombre) {
+        if (!correcto) throw new AssertionError("Falló: " + nombre);
+        System.out.println("[OK] " + nombre);
+    }
 }
