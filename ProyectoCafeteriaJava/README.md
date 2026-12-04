@@ -1,58 +1,66 @@
-# Sistema de pedidos para Cafetería Java
+# Sistema de pedidos para Cafeteria Java
 
-Aplicación de consola en Java para simular pedidos y demostrar doce patrones de diseño. El menú permite probar cada patrón con ejemplos sencillos.
+Aplicacion de consola Java para practicar doce patrones de diseno dentro del dominio de una cafeteria. El menu principal coordina los casos de uso y cada patron tiene su paquete de codigo, una infografia individual y dos diagramas UML.
 
 ## Requisitos
-- Java JDK 17 o superior.
-- Visual Studio Code u otro IDE compatible.
+- JDK 17 o superior.
+- Visual Studio Code o un IDE compatible.
+- PowerShell (Windows) o terminal.
 
-## Compilar y ejecutar (PowerShell)
+## Compilar y ejecutar
+Abre la terminal en esta carpeta:
 ```powershell
 javac -encoding UTF-8 -d salida (Get-ChildItem -Path .\src\main\java -Recurse -Filter *.java | ForEach-Object FullName)
 java -cp salida mx.cafeteria.principal.Principal
 ```
 
-## Ejecutar pruebas
+## Compilar y ejecutar pruebas
 ```powershell
 javac -encoding UTF-8 -d salida (Get-ChildItem -Path .\src\main\java, .\src\test\java -Recurse -Filter *.java | ForEach-Object FullName)
 java -cp salida mx.cafeteria.PruebasProyecto
 ```
+Ejecuta estas instrucciones antes de entregar y conserva la salida real de la consola. No se declara aqui que las pruebas ya hayan pasado.
 
-## Patrones incluidos
-| N.º | Patrón | Ejemplo en la cafetería |
-|---|---|---|
-| 1 | Singleton | Una configuración general de cafetería. |
-| 2 | Factory Method | Fábricas para americano, capuchino y chocolate. |
-| 3 | Abstract Factory | Familias de productos para desayuno y merienda. |
-| 4 | Builder | Bebida personalizada paso a paso. |
-| 5 | Prototype | Copia de un producto del menú. |
-| 6 | Dependency Injection | Gestor de pedidos recibe el servicio de notificaciones por constructor. |
-| 7 | Static Factory Method | Métodos estáticos crean el café o té del día. |
-| 8 | Simple Factory | Una fábrica selecciona bebidas por tipo. |
-| 9 | Object Pool | Reutilización de pases para pedidos. |
-| 10 | Lazy Initialization | El catálogo se crea al solicitarlo por primera vez. |
-| 11 | Multiton | Una caja compartida por cada sucursal. |
-| 12 | Service Locator | Registro y localización del servicio de notificaciones. |
+## Doce apartados e infografias
+| # | Patron | Caso de uso | Infografia |
+|---|---|---|---|
+| 1 | Singleton | Configuracion unica de cafeteria | [PDF](docs/infografias/infografia_singleton.pdf) |
+| 2 | Factory Method | Creadores concretos de bebidas | [PDF](docs/infografias/infografia_factory-method.pdf) |
+| 3 | Abstract Factory | Familias desayuno y merienda | [PDF](docs/infografias/infografia_abstract-factory.pdf) |
+| 4 | Builder | Bebidas personalizadas | [PDF](docs/infografias/infografia_builder.pdf) |
+| 5 | Prototype | Copia de productos | [PDF](docs/infografias/infografia_prototype.pdf) |
+| 6 | Dependency Injection | Gestor recibe notificador por constructor | [PDF](docs/infografias/infografia_dependency-injection.pdf) |
+| 7 | Static Factory Method | Metodos estaticos con nombre | [PDF](docs/infografias/infografia_static-factory-method.pdf) |
+| 8 | Simple Factory | Seleccion centralizada de bebidas | [PDF](docs/infografias/infografia_simple-factory.pdf) |
+| 9 | Object Pool | Pases reutilizables para pedidos | [PDF](docs/infografias/infografia_object-pool.pdf) |
+| 10 | Lazy Initialization | Catalogo cargado al primer uso | [PDF](docs/infografias/infografia_lazy-initialization.pdf) |
+| 11 | Multiton | Caja por sucursal | [PDF](docs/infografias/infografia_multiton.pdf) |
+| 12 | Service Locator | Registro de servicios | [PDF](docs/infografias/infografia_service-locator.pdf) |
 
-## Opciones del menú
-Las opciones 1 a 7 ejecutan los patrones que ya tenía el proyecto. Las opciones 8 a 14 muestran los siete patrones agregados. La opción 0 termina el programa.
+## UML
+En `docs/uml/` se incluyen diagramas SVG de clases y secuencia para cada uno de los doce patrones. Deben revisarse frente a las clases reales antes de usarlos como evidencia definitiva.
 
-## Flujo agéntico
-`Principal` recibe la opción y la entrega a `AgenteCasosDeUso`. El agente selecciona el caso de uso, invoca la clase del patrón correspondiente y muestra el resultado. El detalle se documenta en `documentacion/flujo_agentico.md`.
+## Diferencias entre patrones
+- Factory Method delega la creacion a subclases creadoras; Simple Factory centraliza la seleccion en una fabrica.
+- Abstract Factory crea familias compatibles; Factory Method crea un producto mediante un metodo de fabrica.
+- Static Factory Method ofrece metodos estaticos con nombre; Simple Factory selecciona una implementacion a partir de una opcion.
+- Dependency Injection entrega dependencias desde fuera; Service Locator las busca en un registro.
+- Multiton conserva una instancia por clave; Singleton conserva una instancia unica.
+- Prototype copia un objeto configurado; se debe documentar si la copia es superficial o profunda.
 
 ## Estructura
 ```text
 src/main/java/mx/cafeteria/
   singleton/ factorymethod/ abstractfactory/ builder/ prototype/
-  agente/ principal/ patronesextra/
+  patronesextra/ agente/ principal/
 src/test/java/mx/cafeteria/PruebasProyecto.java
-documentacion/
+docs/
   flujo_agentico.md
-  uml/
-  infografias/
+  infografias/ (12 PDF)
+  uml/ (24 SVG)
 ```
 
-## Datos
-- Estudiante: Diana Carolina Pacheco Granillo.
-- Materia: Ingeniería de Software.
-- Docente: Erick Renato Vega Ceron.
+## Datos del proyecto
+- Estudiante: Diana Carolina Pacheco Granillo
+- Materia: Ingenieria de Software
+- Docente: Erick Renato Vega Ceron

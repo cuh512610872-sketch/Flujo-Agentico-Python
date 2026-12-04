@@ -1,25 +1,37 @@
-# Flujo agéntico del sistema de cafetería
+# Flujo agentico del sistema de cafeteria
 
 ## Objetivo
-Coordinar desde un menú los casos de uso de una cafetería y demostrar doce patrones de diseño dentro de una sola aplicación Java.
+Coordinar los doce casos de uso de patrones de diseno en una aplicacion Java y documentar el proceso de construccion y revision.
 
-## Flujo general
-1. `Principal` muestra el menú y recibe la opción escrita.
-2. `AgenteCasosDeUso` interpreta la opción.
-3. El agente selecciona la fábrica, servicio u objeto que corresponde.
-4. El patrón ejecuta la tarea: crear una bebida, armar un combo, personalizar, copiar, notificar o administrar recursos.
-5. El resultado se muestra en consola.
-6. El menú vuelve a aparecer hasta que se elige salir.
+## Entradas
+- Requisitos de los doce apartados proporcionados por el docente.
+- Dominio del proyecto: cafeteria y pedidos.
+- JDK 17 o superior y repositorio Git.
 
-## Distribución de patrones
-- Opciones 1 a 7: Singleton, Factory Method, Abstract Factory, Builder y Prototype.
-- Opción 8: Dependency Injection, al entregar un servicio al gestor mediante el constructor.
-- Opción 9: Static Factory Method, mediante métodos estáticos de creación.
-- Opción 10: Simple Factory, que elige una bebida según el texto recibido.
-- Opción 11: Object Pool, que presta y libera pases reutilizables.
-- Opción 12: Lazy Initialization, que carga el catálogo solo al solicitarlo.
-- Opción 13: Multiton, que conserva una instancia de caja por sucursal.
-- Opción 14: Service Locator, que registra y localiza el servicio de notificaciones.
+## Pasos
+1. Leer los criterios de aceptacion y separar los doce patrones.
+2. Asociar cada patron con un caso de uso de cafeteria.
+3. Implementar las clases y organizarlas por paquete.
+4. Conectar las opciones del menu con el coordinador de casos de uso.
+5. Preparar pruebas para creacion, identidad, compatibilidad y reutilizacion.
+6. Elaborar README, doce infografias y diagramas UML.
+7. Compilar y ejecutar las pruebas en Java.
+8. Revisar manualmente resultados y corregir errores antes de entregar.
 
-## Pruebas
-`PruebasProyecto` verifica condiciones básicas de creación, reutilización, carga diferida, instancias por sucursal y localización de servicios.
+## Herramientas utilizadas
+- ChatGPT: apoyo para descomponer requisitos, proponer estructura y redactar documentacion.
+- GitHub: almacenamiento de codigo e historial de cambios.
+- Visual Studio Code y JDK: entorno local para compilar, ejecutar y validar.
+
+## Archivos generados
+- Codigo Java en `src/main/java`.
+- Pruebas en `src/test/java`.
+- Instrucciones en `README.md`.
+- Doce infografias PDF en `docs/infografias/`.
+- Diagramas UML SVG en `docs/uml/`.
+
+## Validacion humana
+La estudiante debe ejecutar los comandos del README, comprobar cada opcion del menu, revisar la salida de las pruebas, abrir los 12 PDF y 24 SVG, y comparar los resultados con los criterios del docente. La validacion no se considera terminada hasta realizar esas comprobaciones y corregir los errores encontrados.
+
+## Limitaciones
+La creacion de archivos en GitHub no sustituye la compilacion local. Los diagramas generados son esquemas de apoyo y deben contrastarse con las clases reales antes de la entrega.
