@@ -24,18 +24,18 @@ Ejecuta estas instrucciones antes de entregar y conserva la salida real de la co
 ## Doce apartados e infografias
 | # | Patron | Caso de uso | Infografia |
 |---|---|---|---|
-| 1 | Singleton | Configuracion unica de cafeteria | [PDF](docs/infografias/infografia_singleton.pdf) |
-| 2 | Factory Method | Creadores concretos de bebidas | [PDF](docs/infografias/infografia_factory-method.pdf) |
-| 3 | Abstract Factory | Familias desayuno y merienda | [PDF](docs/infografias/infografia_abstract-factory.pdf) |
-| 4 | Builder | Bebidas personalizadas | [PDF](docs/infografias/infografia_builder.pdf) |
-| 5 | Prototype | Copia de productos | [PDF](docs/infografias/infografia_prototype.pdf) |
-| 6 | Dependency Injection | Gestor recibe notificador por constructor | [PDF](docs/infografias/infografia_dependency-injection.pdf) |
-| 7 | Static Factory Method | Metodos estaticos con nombre | [PDF](docs/infografias/infografia_static-factory-method.pdf) |
-| 8 | Simple Factory | Seleccion centralizada de bebidas | [PDF](docs/infografias/infografia_simple-factory.pdf) |
-| 9 | Object Pool | Pases reutilizables para pedidos | [PDF](docs/infografias/infografia_object-pool.pdf) |
-| 10 | Lazy Initialization | Catalogo cargado al primer uso | [PDF](docs/infografias/infografia_lazy-initialization.pdf) |
-| 11 | Multiton | Caja por sucursal | [PDF](docs/infografias/infografia_multiton.pdf) |
-| 12 | Service Locator | Registro de servicios | [PDF](docs/infografias/infografia_service-locator.pdf) |
+| 1 | Singleton | Configuracion unica de cafeteria | [PDF](docs/infografias/01_singleton.pdf) |
+| 2 | Factory Method | Creadores concretos de bebidas | [PDF](docs/infografias/02_factory_method.pdf) |
+| 3 | Abstract Factory | Familias desayuno y merienda | [PDF](docs/infografias/03_abstract_factory.pdf) |
+| 4 | Builder | Bebidas personalizadas | [PDF](docs/infografias/04_builder.pdf) |
+| 5 | Prototype | Copia de productos | [PDF](docs/infografias/05_prototype.pdf) |
+| 6 | Dependency Injection | Gestor recibe notificador por constructor | [PDF](docs/infografias/06_dependency_injection.pdf) |
+| 7 | Static Factory Method | Metodos estaticos con nombre | [PDF](docs/infografias/07_static_factory_method.pdf) |
+| 8 | Simple Factory | Seleccion centralizada de bebidas | [PDF](docs/infografias/08_simple_factory.pdf) |
+| 9 | Object Pool | Pases reutilizables para pedidos | [PDF](docs/infografias/09_object_pool.pdf) |
+| 10 | Lazy Initialization | Catalogo cargado al primer uso | [PDF](docs/infografias/10_lazy_initialization.pdf) |
+| 11 | Multiton | Caja por sucursal | [PDF](docs/infografias/11_multiton.pdf) |
+| 12 | Service Locator | Registro de servicios | [PDF](docs/infografias/12_service_locator.pdf) |
 
 ## UML
 En `docs/uml/` se incluyen diagramas SVG de clases y secuencia para cada uno de los doce patrones. Deben revisarse frente a las clases reales antes de usarlos como evidencia definitiva.
