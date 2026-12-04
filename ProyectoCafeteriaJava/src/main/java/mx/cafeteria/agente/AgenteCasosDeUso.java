@@ -1,95 +1,43 @@
-
 package mx.cafeteria.agente;
-
 import mx.cafeteria.factorymethod.*;
 import mx.cafeteria.abstractfactory.*;
 import mx.cafeteria.builder.*;
 import mx.cafeteria.prototype.*;
-
-/** Coordina los casos de uso de la cafetería. */
+import mx.cafeteria.patronesextra.*;
+/** Coordina los casos de uso y los doce patrones del sistema. */
 public class AgenteCasosDeUso {
-
+    private final PiscinaPases piscina = new PiscinaPases(2);
+    private final CatalogoProductos catalogo = new CatalogoProductos();
     public void ejecutar(String opcion) {
-
-        switch(opcion) {
-            case "1":
-                crearBebida(new FabricaAmericano());
-                break;
-
-            case "2":
-                crearBebida(new FabricaCapuchino());
-                break;
-
-            case "3":
-                crearBebida(new FabricaChocolate());
-                break;
-
-            case "4":
-                crearCombo(new FabricaDesayuno(), "desayuno");
-                break;
-
-            case "5":
-                crearCombo(new FabricaMerienda(), "merienda");
-                break;
-
-            case "6":
-                personalizar();
-                break;
-
-            case "7":
-                copiarProducto();
-                break;
-
-            default:
-                System.out.println("Opción no válida.");
-                break;
+        switch (opcion) {
+            case "1": crearBebida(new FabricaAmericano()); break;
+            case "2": crearBebida(new FabricaCapuchino()); break;
+            case "3": crearBebida(new FabricaChocolate()); break;
+            case "4": crearCombo(new FabricaDesayuno(), "desayuno"); break;
+            case "5": crearCombo(new FabricaMerienda(), "merienda"); break;
+            case "6": personalizar(); break;
+            case "7": copiarProducto(); break;
+            case "8": new GestorPedidos(new ServicioConsola()).confirmar("Capuchino"); break;
+            case "9": System.out.println(FabricaEstatica.crearCafeDelDia()); break;
+            case "10": System.out.println("Producto: " + FabricaSimple.crear("americano")); break;
+            case "11": administrarPase(); break;
+            case "12": System.out.println("Catálogo: " + catalogo.obtenerProductos()); break;
+            case "13": System.out.println("Caja activa: " + CajaSucursal.obtener("Centro").getSucursal()); break;
+            case "14": LocalizadorServicios.registrarNotificaciones(new ServicioConsola()); LocalizadorServicios.obtenerNotificaciones().enviar("Servicio localizado correctamente"); break;
+            default: System.out.println("Opción no válida.");
         }
     }
-
-    // Crea una bebida utilizando Factory Method.
-    private void crearBebida(CreadorBebidas fabrica) {
-
-        Bebida b = fabrica.crearBebida();
-
-        b.preparar();
-
-        System.out.println(b.getNombre() + " - $" + b.getPrecio());
+    private void crearBebida(CreadorBebidas fabrica) { Bebida b = fabrica.crearBebida(); b.preparar(); System.out.println(b.getNombre() + " - $" + b.getPrecio()); }
+    private void crearCombo(FabricaCombo fabrica, String nombre) { System.out.println("Combo " + nombre + ": " + fabrica.crearBebida().descripcion() + " + " + fabrica.crearAlimento().descripcion()); }
+    private void personalizar() { BebidaPersonalizada b = new ConstructorBebida().tipo("Latte").tamano("Grande").leche("Deslactosada").extra("Vainilla").construir(); System.out.println("Bebida personalizada: " + b); }
+    private void copiarProducto() { ProductoMenu original = new ProductoMenu("Muffin", 28); ProductoMenu copia = (ProductoMenu) original.copiar(); copia.cambiarNombre("Muffin de chocolate"); copia.cambiarPrecio(32); System.out.println("Original: " + original); System.out.println("Copia: " + copia); }
+    private void administrarPase() { PasePedido pase = piscina.obtener(101); if (pase == null) { System.out.println("No hay pases disponibles."); return; } System.out.println("Pase asignado al pedido " + pase.getNumero()); piscina.liberar(pase); System.out.println("Pase liberado para reutilizarse."); }
+    // Métodos públicos pequeños para probar la coordinación del agente.
+    public String nombreBebida(String opcion) {
+        if ("1".equals(opcion)) return new FabricaAmericano().crearBebida().getNombre();
+        if ("2".equals(opcion)) return new FabricaCapuchino().crearBebida().getNombre();
+        if ("3".equals(opcion)) return new FabricaChocolate().crearBebida().getNombre();
+        return null;
     }
-
-    // Crea un combo utilizando Abstract Factory.
-    private void crearCombo(FabricaCombo fabrica, String nombre) {
-
-        System.out.println(
-            "Combo " + nombre + ": " +
-            fabrica.crearBebida().descripcion() + " + " +
-            fabrica.crearAlimento().descripcion()
-        );
-    }
-
-    // Construye una bebida personalizada.
-    private void personalizar() {
-
-        BebidaPersonalizada b = new ConstructorBebida()
-            .tipo("Latte")
-            .tamano("Grande")
-            .leche("Deslactosada")
-            .extra("Vainilla")
-            .construir();
-
-        System.out.println("Bebida personalizada: " + b);
-    }
-
-    // Copia un producto utilizando Prototype.
-    private void copiarProducto() {
-
-        ProductoMenu original = new ProductoMenu("Muffin", 28);
-
-        ProductoMenu copia = (ProductoMenu) original.copiar();
-
-        copia.cambiarNombre("Muffin de chocolate");
-        copia.cambiarPrecio(32);
-
-        System.out.println("Original: " + original);
-        System.out.println("Copia: " + copia);
-    }
+    public String resumenConfiguracion() { mx.cafeteria.singleton.ConfiguracionCafeteria c = mx.cafeteria.singleton.ConfiguracionCafeteria.getInstancia(); return c.getNombre() + " - " + (c.getImpuesto() * 100) + "%"; }
 }
