@@ -1,0 +1,21 @@
+name: Verificacion Java
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  compilar-y-probar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Compilar aplicacion y pruebas
+        working-directory: ProyectoCafeteriaJava
+        run: mkdir -p salida && javac -encoding UTF-8 -d salida $(find src/main/java src/test/java -name '*.java')
+      - name: Ejecutar pruebas
+        working-directory: ProyectoCafeteriaJava
+        run: java -cp salida mx.cafeteria.PruebasProyecto
