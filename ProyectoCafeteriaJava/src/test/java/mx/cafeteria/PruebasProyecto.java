@@ -46,6 +46,8 @@ public class PruebasProyecto {
         CatalogoProductos catalogo = new CatalogoProductos();
         comprobar(!catalogo.estaCargado(), "Lazy Initialization: inicio diferido");
         comprobar(catalogo.obtenerProductos().size() == 4 && catalogo.estaCargado(), "Lazy Initialization: carga");
+        comprobar(catalogo.obtenerProductos() == catalogo.obtenerProductos(),
+                "Lazy Initialization: reutilización de la lista");
         comprobar(CajaSucursal.obtener("Centro") == CajaSucursal.obtener("Centro") && CajaSucursal.obtener("Norte") != CajaSucursal.obtener("Centro"), "Multiton");
         LocalizadorServicios.registrarNotificaciones(mensaje -> {});
         comprobar(LocalizadorServicios.obtenerNotificaciones() != null, "Service Locator");
