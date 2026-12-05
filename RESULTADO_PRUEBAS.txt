@@ -2,5 +2,17 @@
 [OK] Factory Method
 [OK] Abstract Factory
 [OK] Builder
-[OK] Prototype
+[OK] Prototype: copia independiente
+[OK] Dependency Injection
+[OK] Static Factory Method
+[OK] Simple Factory
+[OK] Object Pool: asignación
+[OK] Object Pool: liberación
+[OK] Lazy Initialization: inicio diferido
+[OK] Lazy Initialization: carga
+[OK] Multiton
+[OK] Service Locator
+[OK] Agente: selección de bebida
+[OK] Agente: configuración
+
 Todas las pruebas finalizaron correctamente.
