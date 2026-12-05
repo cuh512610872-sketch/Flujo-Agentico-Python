@@ -23,7 +23,7 @@ public class AgenteCasosDeUso {
             case "11": administrarPase(); break;
             case "12": System.out.println("Catálogo: " + catalogo.obtenerProductos()); break;
             case "13": System.out.println("Caja activa: " + CajaSucursal.obtener("Centro").getSucursal()); break;
-            case "14": LocalizadorServicios.registrarNotificaciones(new ServicioConsola()); LocalizadorServicios.obtenerNotificaciones().enviar("Servicio localizado correctamente"); break;
+            case "14": LocalizadorServicios.registrar("notificaciones", new ServicioConsola()); LocalizadorServicios.obtener("notificaciones").enviar("Servicio localizado correctamente"); break;
             default: System.out.println("Opción no válida.");
         }
     }
