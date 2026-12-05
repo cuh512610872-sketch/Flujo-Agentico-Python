@@ -1,22 +1,20 @@
-# Infografías de los patrones
+# Infografías de los 12 patrones
 
-Esta carpeta está reservada para las 12 infografías finales del proyecto.
+Esta carpeta contiene las doce infografías finales del proyecto. Cada archivo corresponde a uno de los patrones implementados en Java.
 
-**Pendiente:** subir aquí los nuevos archivos PDF de cada patrón.
+| N.º | Patrón | Archivo |
+|---:|---|---|
+| 1 | Singleton | [01_singleton.pdf](01_singleton.pdf) |
+| 2 | Factory Method | [02_factory_method.pdf](02_factory_method.pdf) |
+| 3 | Abstract Factory | [03_abstract_factory.pdf](03_abstract_factory.pdf) |
+| 4 | Builder | [04_builder.pdf](04_builder.pdf) |
+| 5 | Prototype | [05_prototype.pdf](05_prototype.pdf) |
+| 6 | Dependency Injection | [06_dependency_injection.pdf](06_dependency_injection.pdf) |
+| 7 | Static Factory Method | [07_static_factory_method.pdf](07_static_factory_method.pdf) |
+| 8 | Simple Factory | [08_simple_factory.pdf](08_simple_factory.pdf) |
+| 9 | Object Pool | [09_object_pool.pdf](09_object_pool.pdf) |
+| 10 | Lazy Initialization | [10_lazy_initialization.pdf](10_lazy_initialization.pdf) |
+| 11 | Multiton | [11_multiton.pdf](11_multiton.pdf) |
+| 12 | Service Locator | [12_service_locator.pdf](12_service_locator.pdf) |
 
-Conserva esta ubicación para mantener organizada la documentación:
-`ProyectoCafeteriaJava/docs/infografias/`
-
-Nombres sugeridos:
-- infografia_singleton.pdf
-- infografia_factory-method.pdf
-- infografia_abstract-factory.pdf
-- infografia_builder.pdf
-- infografia_prototype.pdf
-- infografia_dependency-injection.pdf
-- infografia_static-factory-method.pdf
-- infografia_simple-factory.pdf
-- infografia_object-pool.pdf
-- infografia_lazy-initialization.pdf
-- infografia_multiton.pdf
-- infografia_service-locator.pdf
+Los archivos PDF son los materiales finales revisados para la entrega. Los diagramas UML correspondientes se encuentran en `../uml/`.
