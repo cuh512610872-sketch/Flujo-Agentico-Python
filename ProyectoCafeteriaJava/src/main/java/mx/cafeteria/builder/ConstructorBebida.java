@@ -7,10 +7,11 @@ package mx.cafeteria.builder;
  */
 public class ConstructorBebida {
 
-    // Valores predeterminados si el usuario no cambia alguna característica.
-    private String tipo = "Latte";
-    private String tamano = "Mediano";
-    private String leche = "Entera";
+    // Estos datos son obligatorios y deben configurarse antes de construir.
+    private String tipo;
+    private String tamano;
+    private String leche;
+    // El extra es opcional.
     private String extra = "Sin extra";
 
     /** Establece el tipo de bebida. */
@@ -37,8 +38,13 @@ public class ConstructorBebida {
         return this;
     }
 
-    /** Finaliza la configuración y crea el producto terminado. */
+    /** Valida los datos obligatorios y crea el producto terminado. */
     public BebidaPersonalizada construir() {
+        if (tipo == null || tipo.trim().isEmpty()
+                || tamano == null || tamano.trim().isEmpty()
+                || leche == null || leche.trim().isEmpty()) {
+            throw new IllegalStateException("Tipo, tamaño y leche son obligatorios.");
+        }
         return new BebidaPersonalizada(tipo, tamano, leche, extra);
     }
 }
