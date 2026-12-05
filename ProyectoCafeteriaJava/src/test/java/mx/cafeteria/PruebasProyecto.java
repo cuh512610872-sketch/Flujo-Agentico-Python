@@ -13,7 +13,17 @@ public class PruebasProyecto {
         comprobar(new FabricaAmericano().crearBebida() instanceof CafeAmericano, "Factory Method");
         comprobar(new FabricaDesayuno().crearAlimento().descripcion().equals("Sándwich de jamón"), "Abstract Factory");
         BebidaPersonalizada bebida = new ConstructorBebida().tipo("Latte").tamano("Grande").leche("Avena").extra("Vainilla").construir();
-        comprobar(bebida.toString().contains("Latte") && bebida.toString().contains("Avena"), "Builder");
+        comprobar(bebida.toString().contains("Latte") && bebida.toString().contains("Avena"), "Builder: primera configuración válida");
+        BebidaPersonalizada segundaBebida = new ConstructorBebida().tipo("Capuchino").tamano("Chico").leche("Entera").construir();
+        comprobar(segundaBebida.toString().contains("Capuchino") && segundaBebida.toString().contains("Sin extra"),
+                "Builder: segunda configuración válida");
+        boolean configuracionInvalida = false;
+        try {
+            new ConstructorBebida().tipo("Latte").construir();
+        } catch (IllegalStateException e) {
+            configuracionInvalida = true;
+        }
+        comprobar(configuracionInvalida, "Builder: rechaza configuración incompleta");
         ProductoMenu original = new ProductoMenu("Muffin", 28);
         ProductoMenu copia = (ProductoMenu) original.copiar();
         copia.cambiarNombre("Muffin especial");
