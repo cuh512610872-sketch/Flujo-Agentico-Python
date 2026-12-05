@@ -37,6 +37,12 @@ public class PruebasProyecto {
         comprobar(pase != null && pase.estaOcupado(), "Object Pool: asignación");
         piscina.liberar(pase);
         comprobar(!pase.estaOcupado(), "Object Pool: liberación");
+        PasePedido paseReutilizado = piscina.obtener(8);
+        comprobar(paseReutilizado == pase && paseReutilizado.getNumero() == 8,
+                "Object Pool: reutilización del mismo objeto");
+        PasePedido segundoPase = piscina.obtener(9);
+        comprobar(segundoPase != null && piscina.obtener(10) == null,
+                "Object Pool: piscina agotada");
         CatalogoProductos catalogo = new CatalogoProductos();
         comprobar(!catalogo.estaCargado(), "Lazy Initialization: inicio diferido");
         comprobar(catalogo.obtenerProductos().size() == 4 && catalogo.estaCargado(), "Lazy Initialization: carga");
