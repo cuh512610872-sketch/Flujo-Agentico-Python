@@ -65,6 +65,14 @@ public class PruebasProyecto {
         comprobar(rechazoVacio, "Multiton: rechaza clave vacía");
         LocalizadorServicios.registrarNotificaciones(mensaje -> {});
         comprobar(LocalizadorServicios.obtenerNotificaciones() != null, "Service Locator");
+        LocalizadorServicios.registrarNotificaciones(null);
+        boolean servicioNoRegistrado = false;
+        try {
+            LocalizadorServicios.obtenerNotificaciones();
+        } catch (IllegalStateException e) {
+            servicioNoRegistrado = true;
+        }
+        comprobar(servicioNoRegistrado, "Service Locator: servicio no registrado");
         AgenteCasosDeUso agente = new AgenteCasosDeUso();
         comprobar("Capuchino".equals(agente.nombreBebida("2")), "Agente: selección de bebida");
         comprobar(agente.resumenConfiguracion().contains("16.0%"), "Agente: configuración");
