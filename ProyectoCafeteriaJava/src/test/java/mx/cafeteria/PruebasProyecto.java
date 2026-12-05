@@ -71,7 +71,15 @@ public class PruebasProyecto {
                 "Lazy Initialization: carga en la primera solicitud");
         comprobar(productosCargados == catalogo.obtenerProductos(),
                 "Lazy Initialization: reutiliza la misma lista");
-        comprobar(CajaSucursal.obtener("Centro") == CajaSucursal.obtener("Centro") && CajaSucursal.obtener("Norte") != CajaSucursal.obtener("Centro"), "Multiton");
+        CajaSucursal cajaCentro = CajaSucursal.obtener("Centro");
+        CajaSucursal cajaNorte = CajaSucursal.obtener("Norte");
+        comprobar(cajaCentro == CajaSucursal.obtener("Centro"),
+                "Multiton: reutiliza la instancia de la misma sucursal");
+        comprobar(cajaNorte != cajaCentro,
+                "Multiton: crea una instancia para otra sucursal");
+        comprobar("Centro".equals(cajaCentro.getSucursal())
+                        && "Norte".equals(cajaNorte.getSucursal()),
+                "Multiton: conserva el nombre de cada sucursal");
         boolean rechazoNulo = false;
         try {
             CajaSucursal.obtener(null);
