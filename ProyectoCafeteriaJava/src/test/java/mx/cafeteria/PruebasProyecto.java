@@ -38,7 +38,8 @@ public class PruebasProyecto {
         comprobar("Pedido confirmado: Capuchino".equals(servicioRegistro.getUltimoMensaje()),
                 "Dependency Injection: implementación intercambiable");
 
-        comprobar(FabricaEstatica.crearCafeDelDia().contains("Café"), "Static Factory Method");
+        comprobar(FabricaEstatica.crearCafeDelDia().contains("Café"), "Static Factory Method: café del día");
+        comprobar(FabricaEstatica.crearTeDelDia().contains("Té"), "Static Factory Method: té del día");
         comprobar("Café americano".equals(FabricaSimple.crear("americano").getNombre()), "Simple Factory: americano");
         comprobar("Capuchino".equals(FabricaSimple.crear("capuchino").getNombre()), "Simple Factory: capuchino");
         comprobar("Chocolate caliente".equals(FabricaSimple.crear("chocolate").getNombre()), "Simple Factory: chocolate");
