@@ -19,6 +19,7 @@ public class AgenteCasosDeUso {
             case "7": copiarProducto(); break;
             case "8": new GestorPedidos(new ServicioConsola()).confirmar("Capuchino"); break;
             case "9": System.out.println(FabricaEstatica.crearCafeDelDia()); break;
+            case "15": System.out.println(FabricaEstatica.crearTeDelDia()); break;
             case "10": mostrarProductoSimple(FabricaSimple.crear("americano")); break;
             case "11": administrarPase(); break;
             case "12": System.out.println("Catálogo: " + catalogo.obtenerProductos()); break;
