@@ -34,7 +34,7 @@ Organizar e implementar doce ejemplos de patrones de diseño en una aplicación 
 - Diagramas UML: veinticuatro archivos SVG en `docs/uml/`, uno de clases y uno de secuencia por patrón.
 
 ## Validación
-La validación técnica contempla compilar el proyecto y ejecutar `mx.cafeteria.PruebasProyecto). También es necesario iniciar la aplicación y recorrer las opciones del menú para observar su comportamiento.
+La validación técnica contempla compilar el proyecto y ejecutar `mx.cafeteria.PruebasProyecto. También es necesario iniciar la aplicación y recorrer las opciones del menú para observar su comportamiento.
 
 La revisión de entrega incluye abrir los doce PDF y los veinticuatro SVG, comprobar que se visualicen correctamente y comparar sus explicaciones con las clases Java. La estudiante debe realizar estas comprobaciones en su equipo antes de entregar.
 
