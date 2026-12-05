@@ -30,6 +30,8 @@ public class PruebasProyecto {
 
         comprobar(FabricaEstatica.crearCafeDelDia().contains("Café"), "Static Factory Method");
         comprobar(FabricaSimple.crear("americano").contains("americano"), "Simple Factory");
+        comprobar(FabricaSimple.crear("inexistente") == null, "Simple Factory: opción no reconocida");
+        comprobar(FabricaSimple.crear(null) == null, "Simple Factory: entrada nula");
         PiscinaPases piscina = new PiscinaPases(1);
         PasePedido pase = piscina.obtener(7);
         comprobar(pase != null && pase.estaOcupado(), "Object Pool: asignación");
