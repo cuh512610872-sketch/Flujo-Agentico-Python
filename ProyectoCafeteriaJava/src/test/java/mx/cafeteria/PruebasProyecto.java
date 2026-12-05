@@ -9,7 +9,12 @@ import mx.cafeteria.patronesextra.*;
 /** Pruebas sencillas de los doce patrones y de la coordinación del agente. */
 public class PruebasProyecto {
     public static void main(String[] args) {
-        comprobar(ConfiguracionCafeteria.getInstancia() == ConfiguracionCafeteria.getInstancia(), "Singleton");
+        ConfiguracionCafeteria configuracion = ConfiguracionCafeteria.getInstancia();
+        comprobar(configuracion == ConfiguracionCafeteria.getInstancia(),
+                "Singleton: reutiliza la misma instancia");
+        comprobar("Cafetería Java".equals(configuracion.getNombre())
+                        && configuracion.getImpuesto() == 0.16,
+                "Singleton: conserva la configuración única");
         comprobar(new FabricaAmericano().crearBebida() instanceof CafeAmericano, "Factory Method");
         comprobar(new FabricaDesayuno().crearAlimento().descripcion().equals("Sándwich de jamón"), "Abstract Factory");
         BebidaPersonalizada bebida = new ConstructorBebida().tipo("Latte").tamano("Grande").leche("Avena").extra("Vainilla").construir();
