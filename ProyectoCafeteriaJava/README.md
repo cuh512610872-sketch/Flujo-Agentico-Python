@@ -34,6 +34,8 @@ Ejecuta estas instrucciones antes de entregar y conserva la salida real de la co
 | 8 | Simple Factory | Seleccion centralizada de bebidas | [PDF](docs/infografias/08_simple_factory.pdf) |
 | 9 | Object Pool | Pases reutilizables para pedidos | [PDF](docs/infografias/09_object_pool.pdf) |
 | 10 | Lazy Initialization | Catalogo cargado al primer uso | [PDF](docs/infografias/10_lazy_initialization.pdf) |
+
+**Lazy Initialization:** el catálogo de productos se crea la primera vez que se solicita mediante `obtenerProductos()`. Las consultas posteriores reutilizan la misma lista, evitando volver a cargarla. Esta implementación está pensada para el flujo secuencial de la aplicación; no incluye sincronización para garantizar una inicialización segura cuando varios hilos acceden al mismo tiempo.
 | 11 | Multiton | Caja por sucursal | [PDF](docs/infografias/11_multiton.pdf) |
 | 12 | Service Locator | Registro de servicios | [PDF](docs/infografias/12_service_locator.pdf) |
 
