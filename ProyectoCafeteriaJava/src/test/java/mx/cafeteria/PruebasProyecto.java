@@ -65,10 +65,12 @@ public class PruebasProyecto {
         }
         comprobar(cantidadNegativaRechazada, "Object Pool: rechaza cantidad negativa");
         CatalogoProductos catalogo = new CatalogoProductos();
-        comprobar(!catalogo.estaCargado(), "Lazy Initialization: inicio diferido");
-        comprobar(catalogo.obtenerProductos().size() == 4 && catalogo.estaCargado(), "Lazy Initialization: carga");
-        comprobar(catalogo.obtenerProductos() == catalogo.obtenerProductos(),
-                "Lazy Initialization: reutilización de la lista");
+        comprobar(!catalogo.estaCargado(), "Lazy Initialization: no carga antes de solicitarse");
+        java.util.List<String> productosCargados = catalogo.obtenerProductos();
+        comprobar(productosCargados.size() == 4 && catalogo.estaCargado(),
+                "Lazy Initialization: carga en la primera solicitud");
+        comprobar(productosCargados == catalogo.obtenerProductos(),
+                "Lazy Initialization: reutiliza la misma lista");
         comprobar(CajaSucursal.obtener("Centro") == CajaSucursal.obtener("Centro") && CajaSucursal.obtener("Norte") != CajaSucursal.obtener("Centro"), "Multiton");
         boolean rechazoNulo = false;
         try {
