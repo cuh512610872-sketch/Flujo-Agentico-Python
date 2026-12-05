@@ -19,7 +19,7 @@ public class AgenteCasosDeUso {
             case "7": copiarProducto(); break;
             case "8": new GestorPedidos(new ServicioConsola()).confirmar("Capuchino"); break;
             case "9": System.out.println(FabricaEstatica.crearCafeDelDia()); break;
-            case "10": System.out.println("Producto: " + FabricaSimple.crear("americano")); break;
+            case "10": mostrarProductoSimple(FabricaSimple.crear("americano")); break;
             case "11": administrarPase(); break;
             case "12": System.out.println("Catálogo: " + catalogo.obtenerProductos()); break;
             case "13": System.out.println("Caja activa: " + CajaSucursal.obtener("Centro").getSucursal()); break;
@@ -27,6 +27,7 @@ public class AgenteCasosDeUso {
             default: System.out.println("Opción no válida.");
         }
     }
+    private void mostrarProductoSimple(Bebida bebida) { System.out.println("Producto: " + bebida.getNombre() + " - $" + bebida.getPrecio()); }
     private void crearBebida(CreadorBebidas fabrica) { Bebida b = fabrica.crearBebida(); b.preparar(); System.out.println(b.getNombre() + " - $" + b.getPrecio()); }
     private void crearCombo(FabricaCombo fabrica, String nombre) { System.out.println("Combo " + nombre + ": " + fabrica.crearBebida().descripcion() + " + " + fabrica.crearAlimento().descripcion()); }
     private void personalizar() { BebidaPersonalizada b = new ConstructorBebida().tipo("Latte").tamano("Grande").leche("Deslactosada").extra("Vainilla").construir(); System.out.println("Bebida personalizada: " + b); }
