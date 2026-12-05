@@ -56,6 +56,14 @@ public class PruebasProyecto {
         PasePedido segundoPase = piscina.obtener(9);
         comprobar(segundoPase != null && piscina.obtener(10) == null,
                 "Object Pool: piscina agotada");
+        comprobar(piscina.obtener(11) == null, "Object Pool: no entrega pases al agotarse");
+        boolean cantidadNegativaRechazada = false;
+        try {
+            new PiscinaPases(-1);
+        } catch (IllegalArgumentException e) {
+            cantidadNegativaRechazada = true;
+        }
+        comprobar(cantidadNegativaRechazada, "Object Pool: rechaza cantidad negativa");
         CatalogoProductos catalogo = new CatalogoProductos();
         comprobar(!catalogo.estaCargado(), "Lazy Initialization: inicio diferido");
         comprobar(catalogo.obtenerProductos().size() == 4 && catalogo.estaCargado(), "Lazy Initialization: carga");
