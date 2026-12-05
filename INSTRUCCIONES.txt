@@ -1,1 +1,3 @@
-Descomprime el ZIP y abre la carpeta en tu IDE. Ejecuta Principal.java. Para comprobar el proyecto, ejecuta PruebasProyecto.java. Completa los datos del estudiante en README.md antes de entregar. Sube la carpeta completa al repositorio GitHub.
+Descomprime el ZIP y abre la carpeta del proyecto en tu IDE: `ProyectoCafeteriaJava`. Para ejecutar la aplicación, compila el código Java y ejecuta la clase `mx.cafeteria.principal.Principal`. Para comprobar el proyecto, compila también `src/test/java` y ejecuta `mx.cafeteria.PruebasProyecto`.
+
+La explicación completa, los requisitos, los comandos de compilación y la estructura de los entregables se encuentran en `ProyectoCafeteriaJava/README.md`. Los datos de la estudiante y del docente también están incluidos en la documentación del proyecto.
