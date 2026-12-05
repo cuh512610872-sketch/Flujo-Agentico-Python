@@ -1,72 +1,90 @@
-# Sistema de pedidos para Cafeteria Java
+# Sistema de pedidos para Cafetería Java
 
-Aplicacion de consola Java para practicar doce patrones de diseno dentro del dominio de una cafeteria. El menu principal coordina los casos de uso y cada patron tiene su paquete de codigo, una infografia individual y dos diagramas UML.
+Aplicación de consola en Java que utiliza doce patrones de diseño dentro del contexto de una cafetería. El menú principal permite ejecutar ejemplos de cada patrón. El proyecto incluye código fuente, pruebas, documentación, doce infografías y diagramas UML de clases y secuencia.
 
 ## Requisitos
 - JDK 17 o superior.
-- Visual Studio Code o un IDE compatible.
-- PowerShell (Windows) o terminal.
+- Visual Studio Code o cualquier IDE compatible con Java.
+- PowerShell en Windows o una terminal compatible.
 
 ## Compilar y ejecutar
-Abre la terminal en esta carpeta:
+Abre la terminal dentro de la carpeta `ProyectoCafeteriaJava` y ejecuta:
+
 ```powershell
 javac -encoding UTF-8 -d salida (Get-ChildItem -Path .\src\main\java -Recurse -Filter *.java | ForEach-Object FullName)
 java -cp salida mx.cafeteria.principal.Principal
 ```
 
-## Compilar y ejecutar pruebas
+## Compilar y ejecutar las pruebas
+Desde la misma carpeta, ejecuta:
+
 ```powershell
 javac -encoding UTF-8 -d salida (Get-ChildItem -Path .\src\main\java, .\src\test\java -Recurse -Filter *.java | ForEach-Object FullName)
 java -cp salida mx.cafeteria.PruebasProyecto
 ```
-Ejecuta estas instrucciones antes de entregar y conserva la salida real de la consola. No se declara aqui que las pruebas ya hayan pasado.
 
-## Doce apartados e infografias
-| # | Patron | Caso de uso | Infografia |
+Las pruebas revisan los comportamientos principales de los patrones. Antes de entregar, ejecuta los comandos en tu equipo y comprueba la salida que aparece en la consola.
+
+## Patrones implementados
+
+| # | Patrón | Ejemplo dentro de la cafetería | Infografía |
 |---|---|---|---|
-| 1 | Singleton | Configuracion unica de cafeteria | [PDF](docs/infografias/01_singleton.pdf) |
+| 1 | Singleton | Una configuración general de la cafetería. | [PDF](docs/infografias/01_singleton.pdf) |
+| 2 | Factory Method | Creadores concretos que producen diferentes bebidas. | [PDF](docs/infografias/02_factory_method.pdf) |
+| 3 | Abstract Factory | Familias de productos para desayuno y merienda. | [PDF](docs/infografias/03_abstract_factory.pdf) |
+| 4 | Builder | Construcción de bebidas personalizadas con datos requeridos y extras opcionales. | [PDF](docs/infografias/04_builder.pdf) |
+| 5 | Prototype | Copia de productos del menú para modificar la copia. | [PDF](docs/infografias/05_prototype.pdf) |
+| 6 | Dependency Injection | Un gestor recibe el servicio de notificaciones desde fuera mediante su constructor. | [PDF](docs/infografias/06_dependency_injection.pdf) |
+| 7 | Static Factory Method | Métodos estáticos con nombre para crear las opciones de café y té del día. | [PDF](docs/infografias/07_static_factory_method.pdf) |
+| 8 | Simple Factory | Una fábrica central selecciona qué tipo de bebida crear según la opción recibida. | [PDF](docs/infografias/08_simple_factory.pdf) |
+| 9 | Object Pool | Pases reutilizables para atender pedidos; si no hay uno libre, la solicitud devuelve `null`. | [PDF](docs/infografias/09_object_pool.pdf) |
+| 10 | Lazy Initialization | El catálogo se crea cuando se consulta por primera vez y después reutiliza la lista. | [PDF](docs/infografias/10_lazy_initialization.pdf) |
+| 11 | Multiton | Se conserva una instancia de caja por cada sucursal. | [PDF](docs/infografias/11_multiton.pdf) |
+| 12 | Service Locator | Los servicios se registran y se recuperan mediante una clave. | [PDF](docs/infografias/12_service_locator.pdf) |
 
-**Singleton:** `ConfiguracionCafeteria` crea y conserva una única instancia para reutilizar la configuración general durante la ejecución de la aplicación. Esta implementación está pensada para el flujo secuencial; no sincroniza `getInstancia()`, por lo que no garantiza una única creación si varios hilos la solicitan simultáneamente.
-| 2 | Factory Method | Creadores concretos de bebidas | [PDF](docs/infografias/02_factory_method.pdf) |
-| 3 | Abstract Factory | Familias desayuno y merienda | [PDF](docs/infografias/03_abstract_factory.pdf) |
-| 4 | Builder | Bebidas personalizadas | [PDF](docs/infografias/04_builder.pdf) |
-| 5 | Prototype | Copia de productos | [PDF](docs/infografias/05_prototype.pdf) |
-| 6 | Dependency Injection | Gestor recibe notificador por constructor | [PDF](docs/infografias/06_dependency_injection.pdf) |
-| 7 | Static Factory Method | Metodos estaticos con nombre | [PDF](docs/infografias/07_static_factory_method.pdf) |
-| 8 | Simple Factory | Seleccion centralizada de bebidas | [PDF](docs/infografias/08_simple_factory.pdf) |
-| 9 | Object Pool | Pases reutilizables para pedidos | [PDF](docs/infografias/09_object_pool.pdf) |
-| 10 | Lazy Initialization | Catalogo cargado al primer uso | [PDF](docs/infografias/10_lazy_initialization.pdf) |
+## Consideraciones de implementación
 
-**Lazy Initialization:** el catálogo de productos se crea la primera vez que se solicita mediante `obtenerProductos()`. Las consultas posteriores reutilizan la misma lista, evitando volver a cargarla. Esta implementación está pensada para el flujo secuencial de la aplicación; no incluye sincronización para garantizar una inicialización segura cuando varios hilos acceden al mismo tiempo.
-| 11 | Multiton | Caja por sucursal | [PDF](docs/infografias/11_multiton.pdf) |
-
-**Multiton:** se conserva una instancia de `CajaSucursal` por cada clave de sucursal. Las solicitudes posteriores con la misma clave reutilizan esa caja; las instancias permanecen en el registro mientras la clase esté cargada. El método `obtener()` está sincronizado para controlar el acceso concurrente.
-| 12 | Service Locator | Registro de servicios | [PDF](docs/infografias/12_service_locator.pdf) |
-
-## UML
-En `docs/uml/` se incluyen diagramas SVG de clases y secuencia para cada uno de los doce patrones. Deben revisarse frente a las clases reales antes de usarlos como evidencia definitiva.
+- **Singleton:** `ConfiguracionCafeteria` conserva una instancia para reutilizar la configuración. `getInstancia()` no está sincronizado; el ejemplo está pensado para el flujo secuencial y no garantiza una única creación ante solicitudes simultáneas de varios hilos.
+- **Builder:** `tipo`, `tamano` y `leche` son datos requeridos. `extra` es opcional y utiliza `"Sin extra"` cuando no se especifica. `construir()` rechaza una configuración incompleta.
+- **Prototype:** el producto de ejemplo copia sus datos de nombre y precio. Como esos campos son valores simples y una cadena inmutable, la copia actual no requiere duplicar objetos internos.
+- **Object Pool:** la capacidad se define al crear la piscina. Si todos los pases están ocupados, `obtener()` devuelve `null`; un pase puede liberarse para volver a utilizarse.
+- **Lazy Initialization:** el catálogo se crea en la primera llamada a `obtenerProductos()` y las llamadas posteriores reciben la misma lista. No se sincroniza la inicialización concurrente.
+- **Multiton:** `CajaSucursal` conserva una instancia por clave. El método `obtener()` está sincronizado y rechaza claves nulas o vacías.
+- **Service Locator:** los servicios se registran con una clave y se recuperan por ella. Si la clave no existe, se produce una excepción controlada (`IllegalStateException`).
 
 ## Diferencias entre patrones
-- Factory Method delega la creacion a subclases creadoras; Simple Factory centraliza la seleccion en una fabrica.
-- Abstract Factory crea familias compatibles; Factory Method crea un producto mediante un metodo de fabrica.
-- Static Factory Method ofrece metodos estaticos con nombre; Simple Factory selecciona una implementacion a partir de una opcion.
-- Dependency Injection entrega dependencias desde fuera; Service Locator las busca en un registro.
-- Multiton conserva una instancia por clave; Singleton conserva una instancia unica.
-- Prototype copia un objeto configurado; se debe documentar si la copia es superficial o profunda.
 
-## Estructura
+- **Factory Method** delega la creación del producto a creadores concretos; **Simple Factory** concentra la selección de la clase en una fábrica.
+- **Abstract Factory** crea familias de productos relacionados; **Factory Method** se enfoca en la creación de un producto mediante un método que implementan los creadores.
+- **Static Factory Method** utiliza métodos estáticos con nombres descriptivos; **Simple Factory** selecciona una implementación según una opción.
+- **Dependency Injection** recibe la dependencia desde fuera; **Service Locator** la busca dentro de un registro. La inyección de dependencias hace más visible qué necesita una clase.
+- **Singleton** conserva una instancia única; **Multiton** conserva una instancia por cada clave.
+- **Prototype** crea un objeto nuevo copiando uno existente; en este proyecto la copia es superficial y los campos utilizados no contienen objetos mutables internos.
+
+## Estructura del proyecto
+
 ```text
-src/main/java/mx/cafeteria/
-  singleton/ factorymethod/ abstractfactory/ builder/ prototype/
-  patronesextra/ agente/ principal/
-src/test/java/mx/cafeteria/PruebasProyecto.java
-docs/
-  flujo_agentico.md
-  infografias/ (12 PDF)
-  uml/ (24 SVG)
+ProyectoCafeteriaJava/
+├── src/
+│   ├── main/java/mx/cafeteria/
+│   │   ├── singleton/
+│   │   ├── factorymethod/
+│   │   ├── abstractfactory/
+│   │   ├── builder/
+│   │   ├── prototype/
+│   │   ├── patronesextra/
+│   │   ├── agente/
+│   │   └── principal/
+│   └── test/java/mx/cafeteria/PruebasProyecto.java
+├── docs/
+│   ├── flujo_agentico.md
+│   ├── infografias/ (12 archivos PDF)
+│   └── uml/ (24 diagramas SVG)
+├── pom.xml
+└── README.md
 ```
 
 ## Datos del proyecto
 - Estudiante: Diana Carolina Pacheco Granillo
-- Materia: Ingenieria de Software
+- Materia: Ingeniería de Software
 - Docente: Erick Renato Vega Ceron
