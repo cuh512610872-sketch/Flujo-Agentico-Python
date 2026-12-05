@@ -25,6 +25,8 @@ Ejecuta estas instrucciones antes de entregar y conserva la salida real de la co
 | # | Patron | Caso de uso | Infografia |
 |---|---|---|---|
 | 1 | Singleton | Configuracion unica de cafeteria | [PDF](docs/infografias/01_singleton.pdf) |
+
+**Singleton:** `ConfiguracionCafeteria` crea y conserva una única instancia para reutilizar la configuración general durante la ejecución de la aplicación. Esta implementación está pensada para el flujo secuencial; no sincroniza `getInstancia()`, por lo que no garantiza una única creación si varios hilos la solicitan simultáneamente.
 | 2 | Factory Method | Creadores concretos de bebidas | [PDF](docs/infografias/02_factory_method.pdf) |
 | 3 | Abstract Factory | Familias desayuno y merienda | [PDF](docs/infografias/03_abstract_factory.pdf) |
 | 4 | Builder | Bebidas personalizadas | [PDF](docs/infografias/04_builder.pdf) |
