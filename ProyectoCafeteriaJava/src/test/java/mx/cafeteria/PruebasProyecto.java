@@ -49,6 +49,20 @@ public class PruebasProyecto {
         comprobar(catalogo.obtenerProductos() == catalogo.obtenerProductos(),
                 "Lazy Initialization: reutilización de la lista");
         comprobar(CajaSucursal.obtener("Centro") == CajaSucursal.obtener("Centro") && CajaSucursal.obtener("Norte") != CajaSucursal.obtener("Centro"), "Multiton");
+        boolean rechazoNulo = false;
+        try {
+            CajaSucursal.obtener(null);
+        } catch (IllegalArgumentException e) {
+            rechazoNulo = true;
+        }
+        comprobar(rechazoNulo, "Multiton: rechaza clave nula");
+        boolean rechazoVacio = false;
+        try {
+            CajaSucursal.obtener("");
+        } catch (IllegalArgumentException e) {
+            rechazoVacio = true;
+        }
+        comprobar(rechazoVacio, "Multiton: rechaza clave vacía");
         LocalizadorServicios.registrarNotificaciones(mensaje -> {});
         comprobar(LocalizadorServicios.obtenerNotificaciones() != null, "Service Locator");
         AgenteCasosDeUso agente = new AgenteCasosDeUso();
