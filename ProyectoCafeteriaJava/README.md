@@ -37,6 +37,8 @@ Ejecuta estas instrucciones antes de entregar y conserva la salida real de la co
 
 **Lazy Initialization:** el catálogo de productos se crea la primera vez que se solicita mediante `obtenerProductos()`. Las consultas posteriores reutilizan la misma lista, evitando volver a cargarla. Esta implementación está pensada para el flujo secuencial de la aplicación; no incluye sincronización para garantizar una inicialización segura cuando varios hilos acceden al mismo tiempo.
 | 11 | Multiton | Caja por sucursal | [PDF](docs/infografias/11_multiton.pdf) |
+
+**Multiton:** se conserva una instancia de `CajaSucursal` por cada clave de sucursal. Las solicitudes posteriores con la misma clave reutilizan esa caja; las instancias permanecen en el registro mientras la clase esté cargada. El método `obtener()` está sincronizado para controlar el acceso concurrente.
 | 12 | Service Locator | Registro de servicios | [PDF](docs/infografias/12_service_locator.pdf) |
 
 ## UML
