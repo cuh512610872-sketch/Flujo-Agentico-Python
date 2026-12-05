@@ -18,7 +18,16 @@ public class PruebasProyecto {
         ProductoMenu copia = (ProductoMenu) original.copiar();
         copia.cambiarNombre("Muffin especial");
         comprobar(original.getNombre().equals("Muffin") && copia.getNombre().equals("Muffin especial"), "Prototype: copia independiente");
-        comprobar(new GestorPedidos(mensaje -> {}).getClass() != null, "Dependency Injection");
+
+        // Dependency Injection: el gestor puede recibir distintas implementaciones.
+        GestorPedidos gestorConsola = new GestorPedidos(new ServicioConsola());
+        gestorConsola.confirmar("Café americano");
+        ServicioRegistro servicioRegistro = new ServicioRegistro();
+        GestorPedidos gestorRegistro = new GestorPedidos(servicioRegistro);
+        gestorRegistro.confirmar("Capuchino");
+        comprobar("Pedido confirmado: Capuchino".equals(servicioRegistro.getUltimoMensaje()),
+                "Dependency Injection: implementación intercambiable");
+
         comprobar(FabricaEstatica.crearCafeDelDia().contains("Café"), "Static Factory Method");
         comprobar(FabricaSimple.crear("americano").contains("americano"), "Simple Factory");
         PiscinaPases piscina = new PiscinaPases(1);
