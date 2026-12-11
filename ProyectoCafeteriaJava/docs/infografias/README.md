@@ -1,6 +1,6 @@
-# Infografías del proyecto global
+# Infografías de los casos nuevos
 
-La carpeta reúne las infografías de los 24 patrones y soluciones de diseño trabajados en el proyecto de Cafetería Java. Los archivos 01 a 12 corresponden a los apartados anteriores y se conservaron. Los archivos 13 a 24 corresponden al último parcial.
+Esta carpeta contiene únicamente las doce infografías rediseñadas para los casos de uso nuevos del proyecto Cafetería Java. Todas están en formato SVG a color, con bloques visuales, pasos de funcionamiento, ejemplos del proyecto, beneficios y puntos a cuidar.
 
 | N.º | Patrón | Infografía |
 |---:|---|---|
@@ -17,4 +17,4 @@ La carpeta reúne las infografías de los 24 patrones y soluciones de diseño tr
 | 23 | Extension Object | [23_extension_object.svg](23_extension_object.svg) |
 | 24 | Role Object | [24_role_object.svg](24_role_object.svg) |
 
-Las doce infografías anteriores siguen disponibles en PDF (archivos 01 a 12). Las infografías nuevas (13 a 24) se presentan en SVG a color, con bloques visuales y ejemplos del proyecto; se pueden abrir directamente en GitHub y ampliar sin perder calidad. Los diagramas de clases y secuencia están en `../uml/`.
+Las infografías anteriores (01 a 12) ya no se incluyen en esta carpeta. Los diagramas UML de clases y secuencia se encuentran en `../uml/`.
