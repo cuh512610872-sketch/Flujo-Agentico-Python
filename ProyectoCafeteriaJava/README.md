@@ -2,6 +2,10 @@
 
 Aplicación de consola en Java que reúne **24 patrones y soluciones de diseño** en un solo proyecto académico. Los primeros doce apartados se conservaron y se agregaron doce casos nuevos para el último parcial. El menú principal contiene 27 opciones, ya que también incluye demostraciones de productos de la cafetería. Cada caso de diseño se ejecuta desde el menú principal y cuenta con una demostración en consola y una prueba automatizada.
 
+## Problema que resuelve el proyecto
+
+En una cafetería se realizan diferentes actividades, como registrar pedidos, preparar bebidas, organizar productos, calcular precios y atender a los clientes. Cuando estas actividades no cuentan con una organización adecuada, el sistema puede volverse difícil de mantener y modificar. Por esta razón, se desarrolla una aplicación en Java que utiliza patrones de diseño para organizar las funciones de una cafetería, facilitar la reutilización del código y mostrar distintas soluciones a problemas comunes de programación.
+
 ## Requisitos
 - JDK 17 o superior.
 - Visual Studio Code o cualquier IDE compatible con Java.
