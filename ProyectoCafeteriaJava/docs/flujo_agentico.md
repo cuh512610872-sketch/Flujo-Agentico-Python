@@ -15,7 +15,7 @@ Ampliar el proyecto existente de Cafetería Java con doce casos de uso adicional
 4. Conectar cada demostración al agente de casos de uso y asignar opciones nuevas al menú, sin cambiar las opciones anteriores.
 5. Agregar pruebas de aceptación para los doce casos nuevos y conservar las comprobaciones de los patrones anteriores.
 6. Actualizar README con el problema, la solución, los límites, los riesgos y la forma de ejecutar cada apartado.
-7. Preparar dos diagramas SVG por patrón (clases y secuencia) y una infografía PDF o PNG por apartado.
+7. Preparar dos diagramas SVG (clases y secuencia) y una infografía PDF por cada uno de los doce casos nuevos. Conservar los materiales de los doce apartados anteriores: al finalizar quedan 48 diagramas SVG y 24 infografías PDF en total.
 8. Compilar el proyecto completo y ejecutar todas las pruebas.
 9. Revisar manualmente las salidas del menú, los diagramas, las infografías y la correspondencia entre documentación y código.
 
