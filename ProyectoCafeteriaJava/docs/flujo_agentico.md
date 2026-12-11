@@ -15,7 +15,7 @@ Ampliar el proyecto existente de Cafetería Java con doce casos de uso adicional
 4. Conectar cada demostración al agente de casos de uso y asignar opciones nuevas al menú, sin cambiar las opciones anteriores.
 5. Agregar pruebas de aceptación para los doce casos nuevos y conservar las comprobaciones de los patrones anteriores.
 6. Actualizar README con el problema, la solución, los límites, los riesgos y la forma de ejecutar cada apartado.
-7. Preparar dos diagramas SVG (clases y secuencia) y una infografía PDF por cada uno de los doce casos nuevos. Conservar los materiales de los doce apartados anteriores: al finalizar quedan 48 diagramas SVG y 24 infografías PDF en total.
+7. Preparar dos diagramas SVG (clases y secuencia) y una infografía SVG a color por cada uno de los doce casos nuevos. En la carpeta de infografías conservar únicamente los doce diseños nuevos (13 a 24); los diagramas UML de los 24 apartados permanecen en `docs/uml/`.
 8. Compilar el proyecto completo y ejecutar todas las pruebas.
 9. Revisar manualmente las salidas del menú, los diagramas, las infografías y la correspondencia entre documentación y código.
 
@@ -32,7 +32,7 @@ Ampliar el proyecto existente de Cafetería Java con doce casos de uso adicional
 - Pruebas: `src/test/java/mx/cafeteria/PruebasProyecto.java`.
 - Documentación: `README.md` y este archivo.
 - UML: archivos SVG de clases y secuencia para cada uno de los doce apartados nuevos, en `docs/uml/`.
-- Infografías: doce archivos PDF o PNG, uno por cada apartado nuevo, en `docs/infografias/`.
+- Infografías: doce archivos SVG a color, uno por cada apartado nuevo (13 a 24), en `docs/infografias/`.
 
 ## Validación humana
 La estudiante debe ejecutar los comandos del README en su equipo, recorrer las opciones nuevas del menú y comprobar que las pruebas terminan correctamente. También debe abrir cada SVG y cada infografía para revisar que el texto sea legible y que los roles y secuencias coincidan con el código. La automatización de GitHub complementa, pero no sustituye, esa revisión humana.
