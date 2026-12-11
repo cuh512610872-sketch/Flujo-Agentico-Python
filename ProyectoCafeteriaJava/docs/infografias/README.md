@@ -4,17 +4,17 @@ La carpeta reúne las infografías de los 24 patrones y soluciones de diseño tr
 
 | N.º | Patrón | Infografía |
 |---:|---|---|
-| 13 | DTO | [13_dto.pdf](13_dto.pdf) |
-| 14 | Remote Facade | [14_remote_facade.pdf](14_remote_facade.pdf) |
-| 15 | Facade | [15_facade.pdf](15_facade.pdf) |
-| 16 | Proxy | [16_proxy.pdf](16_proxy.pdf) |
-| 17 | Bridge | [17_bridge.pdf](17_bridge.pdf) |
-| 18 | Flyweight | [18_flyweight.pdf](18_flyweight.pdf) |
-| 19 | Adapter | [19_adapter.pdf](19_adapter.pdf) |
-| 20 | Composite | [20_composite.pdf](20_composite.pdf) |
-| 21 | Decorator | [21_decorator.pdf](21_decorator.pdf) |
-| 22 | Business Delegate | [22_business_delegate.pdf](22_business_delegate.pdf) |
-| 23 | Extension Object | [23_extension_object.pdf](23_extension_object.pdf) |
-| 24 | Role Object | [24_role_object.pdf](24_role_object.pdf) |
+| 13 | DTO | [13_dto.svg](13_dto.svg) |
+| 14 | Remote Facade | [14_remote_facade.svg](14_remote_facade.svg) |
+| 15 | Facade | [15_facade.svg](15_facade.svg) |
+| 16 | Proxy | [16_proxy.svg](16_proxy.svg) |
+| 17 | Bridge | [17_bridge.svg](17_bridge.svg) |
+| 18 | Flyweight | [18_flyweight.svg](18_flyweight.svg) |
+| 19 | Adapter | [19_adapter.svg](19_adapter.svg) |
+| 20 | Composite | [20_composite.svg](20_composite.svg) |
+| 21 | Decorator | [21_decorator.svg](21_decorator.svg) |
+| 22 | Business Delegate | [22_business_delegate.svg](22_business_delegate.svg) |
+| 23 | Extension Object | [23_extension_object.svg](23_extension_object.svg) |
+| 24 | Role Object | [24_role_object.svg](24_role_object.svg) |
 
-Las doce infografías anteriores siguen disponibles en los archivos 01 a 12. Los diagramas de clases y secuencia están en `../uml/`.
+Las doce infografías anteriores siguen disponibles en PDF (archivos 01 a 12). Las infografías nuevas (13 a 24) se presentan en SVG a color, con bloques visuales y ejemplos del proyecto; se pueden abrir directamente en GitHub y ampliar sin perder calidad. Los diagramas de clases y secuencia están en `../uml/`.
