@@ -1,44 +1,41 @@
 # Flujo agéntico del sistema de cafetería
 
 ## Objetivo
-Organizar e implementar doce ejemplos de patrones de diseño en una aplicación Java de consola, documentando las decisiones, los archivos y las comprobaciones necesarias para revisar el proyecto.
+Ampliar el proyecto existente de Cafetería Java con doce casos de uso adicionales del último parcial, sin eliminar ni reemplazar los doce patrones que ya estaban implementados.
 
 ## Entradas
-- Requisitos de los doce apartados indicados por el docente.
-- Dominio elegido: cafetería y pedidos.
+- Requisitos y criterios de aceptación de los doce apartados nuevos: DTO, Remote Facade, Facade, Proxy, Bridge, Flyweight, Adapter, Composite, Decorator, Business Delegate, Extension Object y Role Object.
+- Proyecto Java existente, su menú, pruebas y documentación.
 - JDK 17 o superior y repositorio Git.
 
-## Proceso de trabajo
-1. Revisar los criterios de aceptación y separar los doce patrones.
-2. Relacionar cada patrón con una situación sencilla del sistema de cafetería.
-3. Organizar las clases Java por paquetes según el patrón.
-4. Conectar las opciones del menú con el coordinador de casos de uso.
-5. Preparar pruebas para comprobar creación de objetos, identidad, compatibilidad, validación y reutilización, según corresponda.
-6. Documentar los patrones y sus diferencias en el README.
-7. Preparar una infografía y dos diagramas UML por patrón.
-8. Compilar el código y ejecutar las pruebas automatizadas.
-9. Revisar manualmente el menú, la documentación y los archivos visuales antes de entregar.
+## Pasos del flujo
+1. Revisar el árbol del repositorio y leer las clases principales, el coordinador, las pruebas y el README existentes.
+2. Conservar los paquetes y las implementaciones anteriores.
+3. Agregar los nuevos roles y demostraciones en el paquete `mx.cafeteria.apartadosglobales`.
+4. Conectar cada demostración al agente de casos de uso y asignar opciones nuevas al menú, sin cambiar las opciones anteriores.
+5. Agregar pruebas de aceptación para los doce casos nuevos y conservar las comprobaciones de los patrones anteriores.
+6. Actualizar README con el problema, la solución, los límites, los riesgos y la forma de ejecutar cada apartado.
+7. Preparar dos diagramas SVG por patrón (clases y secuencia) y una infografía PDF o PNG por apartado.
+8. Compilar el proyecto completo y ejecutar todas las pruebas.
+9. Revisar manualmente las salidas del menú, los diagramas, las infografías y la correspondencia entre documentación y código.
 
-## Herramientas utilizadas
-- **ChatGPT:** apoyo para dividir los requisitos, organizar la estructura, revisar ejemplos y preparar documentación.
-- **GitHub:** almacenamiento del proyecto y seguimiento de cambios.
-- **Visual Studio Code:** edición y organización del código.
-- **JDK:** compilación y ejecución de la aplicación y las pruebas.
+## Agentes y herramientas utilizadas
+- **ChatGPT:** apoyo para analizar requisitos, proponer la estructura de los casos de uso, redactar código y documentación, y revisar criterios de aceptación.
+- **GitHub:** repositorio, historial de cambios y automatización de compilación/pruebas.
+- **Visual Studio Code:** revisión y edición local.
+- **JDK:** compilación y ejecución de Java.
 
-## Organización de los entregables
-- Código de la aplicación: `src/main/java`.
+## Archivos generados o modificados
+- Nuevo código: `src/main/java/mx/cafeteria/apartadosglobales/CasosUsoNuevos.java`.
+- Coordinación: `src/main/java/mx/cafeteria/agente/AgenteCasosDeUso.java`.
+- Menú: `src/main/java/mx/cafeteria/principal/Principal.java`.
 - Pruebas: `src/test/java/mx/cafeteria/PruebasProyecto.java`.
-- Instrucciones y explicación de patrones: `README.md`.
-- Documentación del proceso: este archivo.
-- Infografías: doce archivos PDF en `docs/infografias/`.
-- Diagramas UML: veinticuatro archivos SVG en `docs/uml/`, uno de clases y uno de secuencia por patrón.
+- Documentación: `README.md` y este archivo.
+- UML: archivos SVG de clases y secuencia para cada uno de los doce apartados nuevos, en `docs/uml/`.
+- Infografías: doce archivos PDF o PNG, uno por cada apartado nuevo, en `docs/infografias/`.
 
-## Validación
-La validación técnica contempla compilar el proyecto y ejecutar `mx.cafeteria.PruebasProyecto. También es necesario iniciar la aplicación y recorrer las opciones del menú para observar su comportamiento.
-
-La revisión de entrega incluye abrir los doce PDF y los veinticuatro SVG, comprobar que se visualicen correctamente y comparar sus explicaciones con las clases Java. La estudiante debe realizar estas comprobaciones en su equipo antes de entregar.
+## Validación humana
+La estudiante debe ejecutar los comandos del README en su equipo, recorrer las opciones nuevas del menú y comprobar que las pruebas terminan correctamente. También debe abrir cada SVG y cada infografía para revisar que el texto sea legible y que los roles y secuencias coincidan con el código. La automatización de GitHub complementa, pero no sustituye, esa revisión humana.
 
 ## Alcance y limitaciones
-Los ejemplos están diseñados para explicar los patrones en un proyecto pequeño de consola, no para representar un sistema comercial completo. Algunas implementaciones están pensadas para un flujo secuencial: Singleton y Lazy Initialization no sincronizan su inicialización. Multiton sí sincroniza el método que obtiene las instancias. El Object Pool devuelve `null` cuando no hay pases disponibles. Service Locator informa con una excepción cuando se solicita una clave no registrada.
-
-Los diagramas UML se actualizaron para reflejar los nombres de clases, atributos, métodos y pasos de los ejemplos del proyecto. Aun así, deben abrirse y revisarse visualmente antes de utilizarlos como evidencia final. La actualización de archivos en GitHub no sustituye la comprobación local de compilación, ejecución y visualización.
+Las llamadas remotas se simulan localmente, sin red ni credenciales. El canal de correo se representa con mensajes de consola. La serialización DTO es deliberadamente sencilla y no incorpora una biblioteca JSON. Los ejemplos son educativos, no servicios de producción. La revisión final de los diagramas y de las infografías debe realizarse visualmente.
