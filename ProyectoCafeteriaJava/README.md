@@ -1,6 +1,6 @@
 # Sistema de pedidos para Cafetería Java
 
-Aplicación de consola en Java que utiliza doce patrones de diseño dentro del contexto de una cafetería. El menú principal permite ejecutar ejemplos de cada patrón. El proyecto incluye código fuente, pruebas, documentación, doce infografías y diagramas UML de clases y secuencia.
+Aplicación de consola en Java que reúne **24 patrones y soluciones de diseño** en un solo proyecto académico. Los primeros doce apartados se conservaron y se agregaron doce casos nuevos para el último parcial. Cada caso se ejecuta desde el menú principal y cuenta con una demostración en consola y una prueba automatizada.
 
 ## Requisitos
 - JDK 17 o superior.
@@ -16,73 +16,96 @@ java -cp salida mx.cafeteria.principal.Principal
 ```
 
 ## Compilar y ejecutar las pruebas
-Desde la misma carpeta, ejecuta:
+Desde la misma carpeta:
 
 ```powershell
 javac -encoding UTF-8 -d salida (Get-ChildItem -Path .\src\main\java, .\src\test\java -Recurse -Filter *.java | ForEach-Object FullName)
 java -cp salida mx.cafeteria.PruebasProyecto
 ```
 
-Las pruebas revisan los comportamientos principales de los patrones. Antes de entregar, ejecuta los comandos en tu equipo y comprueba la salida que aparece en la consola.
+Las pruebas imprimen una línea `[OK]` por cada comprobación y terminan con `Todas las pruebas finalizaron correctamente.` si no se presenta ningún error.
 
-## Patrones implementados
+## Menú de casos de uso
 
-| # | Patrón | Ejemplo dentro de la cafetería | Infografía |
-|---|---|---|---|
-| 1 | Singleton | Una configuración general de la cafetería. | [PDF](docs/infografias/01_singleton.pdf) |
-| 2 | Factory Method | Creadores concretos que producen diferentes bebidas. | [PDF](docs/infografias/02_factory_method.pdf) |
-| 3 | Abstract Factory | Familias de productos para desayuno y merienda. | [PDF](docs/infografias/03_abstract_factory.pdf) |
-| 4 | Builder | Construcción de bebidas personalizadas con datos requeridos y extras opcionales. | [PDF](docs/infografias/04_builder.pdf) |
-| 5 | Prototype | Copia de productos del menú para modificar la copia. | [PDF](docs/infografias/05_prototype.pdf) |
-| 6 | Dependency Injection | Un gestor recibe el servicio de notificaciones desde fuera mediante su constructor. | [PDF](docs/infografias/06_dependency_injection.pdf) |
-| 7 | Static Factory Method | Métodos estáticos con nombre para crear las opciones de café y té del día. | [PDF](docs/infografias/07_static_factory_method.pdf) |
-| 8 | Simple Factory | Una fábrica central selecciona qué tipo de bebida crear según la opción recibida. | [PDF](docs/infografias/08_simple_factory.pdf) |
-| 9 | Object Pool | Pases reutilizables para atender pedidos; si no hay uno libre, la solicitud devuelve `null`. | [PDF](docs/infografias/09_object_pool.pdf) |
-| 10 | Lazy Initialization | El catálogo se crea cuando se consulta por primera vez y después reutiliza la lista. | [PDF](docs/infografias/10_lazy_initialization.pdf) |
-| 11 | Multiton | Se conserva una instancia de caja por cada sucursal. | [PDF](docs/infografias/11_multiton.pdf) |
-| 12 | Service Locator | Los servicios se registran y se recuperan mediante una clave. | [PDF](docs/infografias/12_service_locator.pdf) |
+Las opciones 1 a 15 conservan los ejemplos anteriores. Las opciones nuevas son:
 
-## Consideraciones de implementación
+| Opción | Patrón | Caso de uso |
+|---:|---|---|
+| 16 | DTO | Convierte una entidad Usuario con contraseña en un DTO que solo expone nombre y correo. |
+| 17 | Remote Facade | Una consulta de perfil coordina servicios locales de usuarios y pedidos; muestra respuesta parcial si falla pedidos. |
+| 18 | Facade | Inicia una película coordinando audio, video y luces mediante una sola llamada. |
+| 19 | Proxy | Controla el acceso a un documento y lo carga solo cuando el usuario está autorizado. |
+| 20 | Bridge | Combina avisos básicos/urgentes con canales de consola/correo. |
+| 21 | Flyweight | Reutiliza iconos de productos por tipo y color, pasando la posición al mostrarlos. |
+| 22 | Adapter | Adapta una impresora antigua a la interfaz actual de tickets sin modificar el proveedor. |
+| 23 | Composite | Organiza productos y categorías de menú con una interfaz común y recorrido recursivo. |
+| 24 | Decorator | Agrega leche y vainilla a un café, combinando decoradores en distinto orden. |
+| 25 | Business Delegate | El cliente confirma pedidos mediante un delegado que maneja fallos del servicio simulado. |
+| 26 | Extension Object | Un documento obtiene capacidades opcionales de exportación o impresión mediante extensiones. |
+| 27 | Role Object | Un empleado conserva su identidad y puede tener simultáneamente roles de barista y cajero. |
 
-- **Singleton:** `ConfiguracionCafeteria` conserva una instancia para reutilizar la configuración. `getInstancia()` no está sincronizado; el ejemplo está pensado para el flujo secuencial y no garantiza una única creación ante solicitudes simultáneas de varios hilos.
-- **Builder:** `tipo`, `tamano` y `leche` son datos requeridos. `extra` es opcional y utiliza `"Sin extra"` cuando no se especifica. `construir()` rechaza una configuración incompleta.
-- **Prototype:** el producto de ejemplo copia sus datos de nombre y precio. Como esos campos son valores simples y una cadena inmutable, la copia actual no requiere duplicar objetos internos.
-- **Object Pool:** la capacidad se define al crear la piscina. Si todos los pases están ocupados, `obtener()` devuelve `null`; un pase puede liberarse para volver a utilizarse.
-- **Lazy Initialization:** el catálogo se crea en la primera llamada a `obtenerProductos()` y las llamadas posteriores reciben la misma lista. No se sincroniza la inicialización concurrente.
-- **Multiton:** `CajaSucursal` conserva una instancia por clave. El método `obtener()` está sincronizado y rechaza claves nulas o vacías.
-- **Service Locator:** los servicios se registran con una clave y se recuperan por ella. Si la clave no existe, se produce una excepción controlada (`IllegalStateException`).
+## Explicación de los nuevos patrones
 
-## Diferencias entre patrones
+### DTO
+La entidad de dominio conserva los datos internos del usuario, incluida la contraseña. `UsuarioMapper` construye explícitamente `UsuarioDTO`, que solo contiene nombre y correo. El DTO reduce la exposición de información y evita que la interfaz dependa de toda la entidad. El costo es mantener el mapper cuando cambian los campos de la entidad o del contrato de respuesta.
 
-- **Factory Method** delega la creación del producto a creadores concretos; **Simple Factory** concentra la selección de la clase en una fábrica.
-- **Abstract Factory** crea familias de productos relacionados; **Factory Method** se enfoca en la creación de un producto mediante un método que implementan los creadores.
-- **Static Factory Method** utiliza métodos estáticos con nombres descriptivos; **Simple Factory** selecciona una implementación según una opción.
-- **Dependency Injection** recibe la dependencia desde fuera; **Service Locator** la busca dentro de un registro. La inyección de dependencias hace más visible qué necesita una clase.
-- **Singleton** conserva una instancia única; **Multiton** conserva una instancia por cada clave.
-- **Prototype** crea un objeto nuevo copiando uno existente; en este proyecto la copia es superficial y los campos utilizados no contienen objetos mutables internos.
+### Remote Facade
+El cliente llama a una única operación de alto nivel, `consultarResumen`. La fachada coordina el servicio de perfil y el servicio de pedidos, simulados localmente. Si pedidos falla, devuelve el perfil con un aviso. En un sistema real seguirían existiendo riesgos de latencia, disponibilidad, autenticación, autorización y seguridad de red.
+
+### Facade
+`CineEnCasaFacade.iniciarPelicula` enciende audio y video, ajusta el volumen, atenúa luces y reproduce la película en un orden definido. La fachada oculta la secuencia al cliente, pero no elimina la complejidad de los subsistemas ni debe asumir todas sus responsabilidades.
+
+### Proxy
+`DocumentoProxy` y `DocumentoReal` implementan la interfaz `Documento`. El proxy valida autorización antes de crear el recurso real y lo reutiliza en lecturas posteriores. Una política incorrecta puede bloquear usuarios legítimos o permitir accesos indebidos; además, la capa agrega una llamada y mantenimiento.
+
+### Bridge
+La abstracción `Notificacion` contiene una referencia a `CanalNotificacion`. Los tipos básica y urgente se combinan con consola y correo, dando cuatro combinaciones sin crear una clase por pareja. La separación agrega más interfaces y clases, por lo que puede ser excesiva en un caso pequeño.
+
+### Flyweight
+`IconoCompartido` guarda el estado intrínseco (tipo y color). Las coordenadas son estado extrínseco y se reciben en cada llamada a `mostrar`. `FabricaIconos` mantiene una caché y devuelve la misma instancia para la misma clave. La separación exige administrar cuidadosamente qué datos son compartidos y cuáles pertenecen a cada ubicación.
+
+### Adapter
+El cliente utiliza `ImpresoraPedidos`. `AdaptadorImpresora` recibe el componente existente `ImpresoraAntigua`, traduce la operación y delega la impresión. El proveedor no se modifica. La limitación es una capa adicional que debe mantenerse si cambia cualquiera de los contratos.
+
+### Composite
+`ElementoMenu` es el contrato común. `ProductoHoja` representa un producto individual y `CategoriaMenu` contiene otros elementos, incluidos otros compuestos. El cliente puede recorrer la estructura recursivamente. La interfaz uniforme facilita el uso, aunque algunas operaciones solo tienen sentido para compuestos.
+
+### Decorator
+`CafeBase`, `ConLeche` y `ConVainilla` comparten `BebidaDecorada`. Cada decorador envuelve otro componente, delega y añade descripción y costo. Se muestran dos órdenes de combinación. Muchos envoltorios pueden dificultar seguir el flujo de llamadas.
+
+### Business Delegate
+El cliente solicita confirmar un pedido mediante `DelegadoPedidos`, que usa el contrato `ServicioPedidosNegocio` y oculta los detalles del servicio simulado. La demostración incluye éxito y fallo controlado. El delegado debe mantenerse enfocado para no convertirse en una clase con demasiadas responsabilidades.
+
+### Extension Object
+`DocumentoCafe` conserva su contrato principal y registra extensiones por tipo. `Exportable` e `Imprimible` son capacidades separadas; la demostración obtiene la primera y maneja explícitamente la ausencia de la segunda. A diferencia de Decorator, Extension Object consulta capacidades opcionales sin envolver el objeto ni cambiar su interfaz principal.
+
+### Role Object
+`Empleado` conserva identificador y nombre, y administra objetos que implementan `RolEmpleado`. La misma persona puede tener roles de barista y cajero al mismo tiempo, y los roles se pueden agregar o quitar sin crear subclases de Empleado. A diferencia de Strategy, que intercambia un algoritmo para una tarea, Role Object representa responsabilidades que una entidad puede acumular.
 
 ## Estructura del proyecto
 
 ```text
 ProyectoCafeteriaJava/
-├── src/
-│   ├── main/java/mx/cafeteria/
-│   │   ├── singleton/
-│   │   ├── factorymethod/
-│   │   ├── abstractfactory/
-│   │   ├── builder/
-│   │   ├── prototype/
-│   │   ├── patronesextra/
-│   │   ├── agente/
-│   │   └── principal/
-│   └── test/java/mx/cafeteria/PruebasProyecto.java
+├── src/main/java/mx/cafeteria/
+│   ├── singleton/ factorymethod/ abstractfactory/ builder/ prototype/
+│   ├── patronesextra/ agente/ principal/
+│   └── apartadosglobales/CasosUsoNuevos.java
+├── src/test/java/mx/cafeteria/PruebasProyecto.java
 ├── docs/
 │   ├── flujo_agentico.md
-│   ├── infografias/ (12 archivos PDF)
-│   └── uml/ (24 diagramas SVG)
-├── pom.xml
-└── README.md
+│   ├── infografias/
+│   └── uml/
+└── pom.xml
 ```
+
+En `docs/uml/` se guardan dos archivos SVG por cada patrón nuevo: uno de clases y otro de secuencia. Las infografías correspondientes deben estar en `docs/infografias/` en PDF o PNG.
+
+## Consideraciones y alcance
+- Los casos de Remote Facade y Business Delegate simulan servicios locales; no realizan conexiones de red ni usan credenciales.
+- La demostración de correo es una salida simulada por consola, no envía correos reales.
+- DTO usa una serialización JSON sencilla para mostrar los campos expuestos; no requiere una biblioteca externa.
+- Los ejemplos son académicos y no sustituyen controles de seguridad, persistencia ni disponibilidad de un sistema de producción.
+- Las pruebas automatizadas comprueban los comportamientos principales. También se debe ejecutar el menú y revisar visualmente los SVG y las infografías antes de entregar.
 
 ## Datos del proyecto
 - Estudiante: Diana Carolina Pacheco Granillo
