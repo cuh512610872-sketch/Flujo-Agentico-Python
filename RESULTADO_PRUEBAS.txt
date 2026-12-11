@@ -1,18 +1,32 @@
-[OK] Singleton
+[OK] Singleton: instancia única
+[OK] Singleton: configuración
 [OK] Factory Method
 [OK] Abstract Factory
-[OK] Builder
-[OK] Prototype: copia independiente
+[OK] Builder: configuración válida
+[OK] Builder: segunda configuración
+[OK] Builder: rechaza incompleta
+[OK] Prototype
 [OK] Dependency Injection
 [OK] Static Factory Method
 [OK] Simple Factory
-[OK] Object Pool: asignación
-[OK] Object Pool: liberación
-[OK] Lazy Initialization: inicio diferido
-[OK] Lazy Initialization: carga
+[OK] Object Pool
+[OK] Lazy Initialization: antes
+[OK] Lazy Initialization: después
 [OK] Multiton
 [OK] Service Locator
-[OK] Agente: selección de bebida
-[OK] Agente: configuración
+[OK] DTO: no expone contraseña
+[OK] DTO: transporta los datos del pedido
+[OK] Remote Facade: coordina y controla falla
+[OK] Facade: operación de alto nivel
+[OK] Proxy: permiso y carga diferida
+[OK] Bridge: abstracción e implementación separadas
+[OK] Flyweight: reutiliza instancia por clave
+[OK] Adapter: implementa interfaz objetivo
+[OK] Composite: estructura compuesta
+[OK] Decorator: combina responsabilidades
+[OK] Business Delegate: éxito y fallo controlado
+[OK] Extension Object: extensión opcional
+[OK] Role Object: varios roles por identidad
+[OK] Agente: casos anteriores
 
 Todas las pruebas finalizaron correctamente.
