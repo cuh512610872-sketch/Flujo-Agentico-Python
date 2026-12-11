@@ -98,7 +98,7 @@ ProyectoCafeteriaJava/
 └── pom.xml
 ```
 
-En `docs/uml/` se guardan dos archivos SVG por cada patrón nuevo: uno de clases y otro de secuencia. Las infografías correspondientes deben estar en `docs/infografias/` en PDF o PNG.
+En `docs/uml/` se conservan dos archivos SVG por cada uno de los 24 patrones y soluciones: uno de clases y otro de secuencia (48 diagramas en total). En `docs/infografias/` se conservan 24 infografías PDF: los archivos 01 a 12 corresponden a los apartados anteriores y los archivos 13 a 24 a los doce casos nuevos.
 
 ## Consideraciones y alcance
 - Los casos de Remote Facade y Business Delegate simulan servicios locales; no realizan conexiones de red ni usan credenciales.
