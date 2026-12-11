@@ -4,7 +4,8 @@ import mx.cafeteria.abstractfactory.*;
 import mx.cafeteria.builder.*;
 import mx.cafeteria.prototype.*;
 import mx.cafeteria.patronesextra.*;
-/** Coordina los casos de uso y los doce patrones del sistema. */
+import mx.cafeteria.apartadosglobales.CasosUsoNuevos;
+/** Coordina los casos de uso del proyecto global. */
 public class AgenteCasosDeUso {
     private final PiscinaPases piscina = new PiscinaPases(2);
     private final CatalogoProductos catalogo = new CatalogoProductos();
@@ -25,6 +26,18 @@ public class AgenteCasosDeUso {
             case "12": System.out.println("Catálogo: " + catalogo.obtenerProductos()); break;
             case "13": System.out.println("Caja activa: " + CajaSucursal.obtener("Centro").getSucursal()); break;
             case "14": LocalizadorServicios.registrar("notificaciones", new ServicioConsola()); LocalizadorServicios.obtener("notificaciones").enviar("Servicio localizado correctamente"); break;
+            case "16": CasosUsoNuevos.demostrarDTO(); break;
+            case "17": CasosUsoNuevos.demostrarRemoteFacade(); break;
+            case "18": CasosUsoNuevos.demostrarFacade(); break;
+            case "19": CasosUsoNuevos.demostrarProxy(); break;
+            case "20": CasosUsoNuevos.demostrarBridge(); break;
+            case "21": CasosUsoNuevos.demostrarFlyweight(); break;
+            case "22": CasosUsoNuevos.demostrarAdapter(); break;
+            case "23": CasosUsoNuevos.demostrarComposite(); break;
+            case "24": CasosUsoNuevos.demostrarDecorator(); break;
+            case "25": CasosUsoNuevos.demostrarBusinessDelegate(); break;
+            case "26": CasosUsoNuevos.demostrarExtensionObject(); break;
+            case "27": CasosUsoNuevos.demostrarRoleObject(); break;
             default: System.out.println("Opción no válida.");
         }
     }
@@ -34,7 +47,6 @@ public class AgenteCasosDeUso {
     private void personalizar() { BebidaPersonalizada b = new ConstructorBebida().tipo("Latte").tamano("Grande").leche("Deslactosada").extra("Vainilla").construir(); System.out.println("Bebida personalizada: " + b); }
     private void copiarProducto() { ProductoMenu original = new ProductoMenu("Muffin", 28); ProductoMenu copia = (ProductoMenu) original.copiar(); copia.cambiarNombre("Muffin de chocolate"); copia.cambiarPrecio(32); System.out.println("Original: " + original); System.out.println("Copia: " + copia); }
     private void administrarPase() { PasePedido pase = piscina.obtener(101); if (pase == null) { System.out.println("No hay pases disponibles."); return; } System.out.println("Pase asignado al pedido " + pase.getNumero()); piscina.liberar(pase); System.out.println("Pase liberado para reutilizarse."); }
-    // Métodos públicos pequeños para probar la coordinación del agente.
     public String nombreBebida(String opcion) {
         if ("1".equals(opcion)) return new FabricaAmericano().crearBebida().getNombre();
         if ("2".equals(opcion)) return new FabricaCapuchino().crearBebida().getNombre();
