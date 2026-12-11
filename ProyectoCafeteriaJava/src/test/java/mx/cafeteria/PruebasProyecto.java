@@ -7,6 +7,7 @@ import mx.cafeteria.builder.*;
 import mx.cafeteria.prototype.*;
 import mx.cafeteria.patronesextra.*;
 import mx.cafeteria.apartadosglobales.CasosUsoNuevos;
+import mx.cafeteria.dto.PedidoDTO;
 /** Pruebas sencillas de los patrones anteriores y los doce nuevos casos de uso. */
 public class PruebasProyecto {
     public static void main(String[] args) {
@@ -36,6 +37,11 @@ public class PruebasProyecto {
         ServicioNotificaciones servicio=m -> {}; LocalizadorServicios.registrar("notificaciones",servicio);
         comprobar(LocalizadorServicios.obtener("notificaciones")==servicio, "Service Locator");
         comprobar(CasosUsoNuevos.probarDTO(), "DTO: no expone contraseña");
+        PedidoDTO pedidoDTO = new PedidoDTO(101, "Ana", "Capuchino", 58.0);
+        comprobar(pedidoDTO.getNumeroPedido() == 101
+                && "Ana".equals(pedidoDTO.getNombreCliente())
+                && "Capuchino".equals(pedidoDTO.getProducto())
+                && pedidoDTO.getTotal() == 58.0, "DTO: transporta los datos del pedido");
         comprobar(CasosUsoNuevos.probarRemoteFacade(), "Remote Facade: coordina y controla falla");
         comprobar(CasosUsoNuevos.probarFacade(), "Facade: operación de alto nivel");
         comprobar(CasosUsoNuevos.probarProxy(), "Proxy: permiso y carga diferida");
