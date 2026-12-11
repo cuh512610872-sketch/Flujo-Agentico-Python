@@ -1,6 +1,6 @@
 # Sistema de pedidos para Cafetería Java
 
-Aplicación de consola en Java que reúne **24 patrones y soluciones de diseño** en un solo proyecto académico. Los primeros doce apartados se conservaron y se agregaron doce casos nuevos para el último parcial. Cada caso se ejecuta desde el menú principal y cuenta con una demostración en consola y una prueba automatizada.
+Aplicación de consola en Java que reúne **24 patrones y soluciones de diseño** en un solo proyecto académico. Los primeros doce apartados se conservaron y se agregaron doce casos nuevos para el último parcial. El menú principal contiene 27 opciones, ya que también incluye demostraciones de productos de la cafetería. Cada caso de diseño se ejecuta desde el menú principal y cuenta con una demostración en consola y una prueba automatizada.
 
 ## Requisitos
 - JDK 17 o superior.
@@ -11,7 +11,7 @@ Aplicación de consola en Java que reúne **24 patrones y soluciones de diseño*
 Abre la terminal dentro de la carpeta `ProyectoCafeteriaJava` y ejecuta:
 
 ```powershell
-javac -encoding UTF-8 -d salida (Get-ChildItem -Path .\src\main\java -Recurse -Filter *.java | ForEach-Object FullName)
+javac -encoding UTF-8 -d salida (Get-ChildItem -Path .\\src\\main\\java -Recurse -Filter *.java | ForEach-Object FullName)
 java -cp salida mx.cafeteria.principal.Principal
 ```
 
@@ -19,7 +19,7 @@ java -cp salida mx.cafeteria.principal.Principal
 Desde la misma carpeta:
 
 ```powershell
-javac -encoding UTF-8 -d salida (Get-ChildItem -Path .\src\main\java, .\src\test\java -Recurse -Filter *.java | ForEach-Object FullName)
+javac -encoding UTF-8 -d salida (Get-ChildItem -Path .\\src\\main\\java, .\\src\\test\\java -Recurse -Filter *.java | ForEach-Object FullName)
 java -cp salida mx.cafeteria.PruebasProyecto
 ```
 
