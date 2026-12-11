@@ -1,20 +1,20 @@
-# Infografías de los 12 patrones
+# Infografías del proyecto global
 
-Esta carpeta contiene las doce infografías finales del proyecto. Cada archivo corresponde a uno de los patrones implementados en Java.
+La carpeta reúne las infografías de los 24 patrones y soluciones de diseño trabajados en el proyecto de Cafetería Java. Los archivos 01 a 12 corresponden a los apartados anteriores y se conservaron. Los archivos 13 a 24 corresponden al último parcial.
 
-| N.º | Patrón | Archivo |
+| N.º | Patrón | Infografía |
 |---:|---|---|
-| 1 | Singleton | [01_singleton.pdf](01_singleton.pdf) |
-| 2 | Factory Method | [02_factory_method.pdf](02_factory_method.pdf) |
-| 3 | Abstract Factory | [03_abstract_factory.pdf](03_abstract_factory.pdf) |
-| 4 | Builder | [04_builder.pdf](04_builder.pdf) |
-| 5 | Prototype | [05_prototype.pdf](05_prototype.pdf) |
-| 6 | Dependency Injection | [06_dependency_injection.pdf](06_dependency_injection.pdf) |
-| 7 | Static Factory Method | [07_static_factory_method.pdf](07_static_factory_method.pdf) |
-| 8 | Simple Factory | [08_simple_factory.pdf](08_simple_factory.pdf) |
-| 9 | Object Pool | [09_object_pool.pdf](09_object_pool.pdf) |
-| 10 | Lazy Initialization | [10_lazy_initialization.pdf](10_lazy_initialization.pdf) |
-| 11 | Multiton | [11_multiton.pdf](11_multiton.pdf) |
-| 12 | Service Locator | [12_service_locator.pdf](12_service_locator.pdf) |
+| 13 | DTO | [13_dto.pdf](13_dto.pdf) |
+| 14 | Remote Facade | [14_remote_facade.pdf](14_remote_facade.pdf) |
+| 15 | Facade | [15_facade.pdf](15_facade.pdf) |
+| 16 | Proxy | [16_proxy.pdf](16_proxy.pdf) |
+| 17 | Bridge | [17_bridge.pdf](17_bridge.pdf) |
+| 18 | Flyweight | [18_flyweight.pdf](18_flyweight.pdf) |
+| 19 | Adapter | [19_adapter.pdf](19_adapter.pdf) |
+| 20 | Composite | [20_composite.pdf](20_composite.pdf) |
+| 21 | Decorator | [21_decorator.pdf](21_decorator.pdf) |
+| 22 | Business Delegate | [22_business_delegate.pdf](22_business_delegate.pdf) |
+| 23 | Extension Object | [23_extension_object.pdf](23_extension_object.pdf) |
+| 24 | Role Object | [24_role_object.pdf](24_role_object.pdf) |
 
-Los archivos PDF son los materiales finales revisados para la entrega. Los diagramas UML correspondientes se encuentran en `../uml/`.
+Las doce infografías anteriores siguen disponibles en los archivos 01 a 12. Los diagramas de clases y secuencia están en `../uml/`.
