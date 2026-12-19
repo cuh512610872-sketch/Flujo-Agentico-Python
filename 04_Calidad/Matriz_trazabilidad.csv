@@ -1,0 +1,8 @@
+ID requisito;Caso de prueba;Resultado esperado;Estado;Evidencia
+RF01;CP01;Crear cada bebida seleccionada;Por verificar;PruebasProyecto y menú
+RF02;CP02;Aceptar cantidad 1 y 99;Por verificar;PruebasPedido
+RF02;CP03;Rechazar 0 y 100;Por verificar;PruebasPedido
+RF03;CP04;Calcular subtotal impuesto y total;Por verificar;PruebasPedido
+RF04;CP05;Rechazar texto y opción inválida;Pendiente prueba manual;Captura de consola
+RN01;CP06;Compilar con Java 17;Consultar CI;GitHub Actions
+RN02;CP07;Ejecutar JAR;Pendiente prueba manual;Captura de consola
