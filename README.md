@@ -1,7 +1,29 @@
-# Proyecto Cafetería Java
+# Sistema de pedidos para Cafetería Java
 
-El proyecto completo está organizado en la carpeta **[ProyectoCafeteriaJava](ProyectoCafeteriaJava/)**.
+Proyecto individual de Ingeniería de Software. Aplicación de consola Java con registro y cálculo de pedidos de bebidas. Los ejemplos anteriores de patrones se conservan como demostraciones académicas.
 
-Consulta su [README principal](ProyectoCafeteriaJava/README.md) para conocer los patrones implementados, los requisitos, la estructura, las instrucciones para compilar y ejecutar el programa, las pruebas, las infografías y los diagramas UML.
+## Ejecución
+Requiere JDK 17 o superior. Desde ProyectoCafeteriaJava en PowerShell:
 
-**Repositorio:** código fuente Java, documentación y recursos de los doce patrones de diseño solicitados.
+```powershell
+javac -encoding UTF-8 -d salida (Get-ChildItem -Path .\src\main\java, .\src\test\java -Recurse -Filter *.java | ForEach-Object FullName)
+java -cp salida mx.cafeteria.principal.Principal
+java -cp salida mx.cafeteria.PruebasProyecto
+java -cp salida mx.cafeteria.PruebasPedido
+```
+
+Elegir 28 para registrar una bebida y calcular el total; 0 para salir. Los pedidos no se guardan. El flujo automatizado genera un JAR descargable como artefacto de Actions; ejecutarlo con java -jar cafeteria-java.jar después de verificar una ejecución exitosa.
+
+## Índice de entrega (en preparación)
+- [Documentación técnica](01_Documentacion_Tecnica/Documento_integrador.md)
+- [SRS y casos de uso](01_Documentacion_Tecnica/SRS.md)
+- [Diseño](01_Documentacion_Tecnica/SDD.md)
+- [Operación y reversión](02_Gestion_CI_CD/Plan_operacion.md)
+- [Código, UML e infografías anteriores](ProyectoCafeteriaJava/README.md)
+- [Colaboración técnica pendiente](07_Colaboracion_Tecnica/README.md)
+- [CI/CD](.github/workflows/verificar-java.yml)
+
+Pendientes de entrega: PDF integrador y manual, XLSX de calidad, video real, colaboración verificable, evidencias CI y release. No presentar como terminado hasta completar y verificar estos elementos.
+
+## Uso de IA
+Se utilizó IA como apoyo para código y documentación. La estudiante debe revisar y comprender los resultados y registrar las evidencias reales.
