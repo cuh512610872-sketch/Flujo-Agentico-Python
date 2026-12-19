@@ -1,6 +1,7 @@
 package mx.cafeteria.principal;
 
 import java.util.Scanner;
+import mx.cafeteria.pedidos.RegistroPedido;
 import mx.cafeteria.singleton.ConfiguracionCafeteria;
 import mx.cafeteria.agente.AgenteCasosDeUso;
 
@@ -22,7 +23,8 @@ public class Principal {
             opcion = entrada.nextLine().trim();
 
             if (!opcion.equals("0")) {
-                agente.ejecutar(opcion);
+                if (opcion.equals("28")) RegistroPedido.ejecutar(entrada);
+                else agente.ejecutar(opcion);
             }
         } while (!opcion.equals("0"));
 
@@ -65,6 +67,7 @@ public class Principal {
         System.out.println("│  25. Business Delegate     26. Extension Object 27. Role Object      │");
         System.out.println("│                                                                     │");
         System.out.println("├─────────────────────────────────────────────────────────────────────┤");
+        System.out.println("│  28. Registrar pedido                                               │");
         System.out.println("│   0. Salir                                                          │");
         System.out.println("└─────────────────────────────────────────────────────────────────────┘");
     }
