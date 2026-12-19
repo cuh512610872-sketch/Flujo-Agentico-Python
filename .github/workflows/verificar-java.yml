@@ -1,9 +1,13 @@
 name: Verificacion Java
 on:
   push:
-    branches: [main]
   pull_request:
-    branches: [main]
+  workflow_dispatch:
+    inputs:
+      fallo_controlado:
+        description: 'Bloquear entrega para demostrar el control'
+        type: boolean
+        default: false
 jobs:
   compilar-y-probar:
     runs-on: ubuntu-latest
@@ -13,9 +17,22 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Compilar aplicacion y pruebas
+      - name: Compilar
         working-directory: ProyectoCafeteriaJava
-        run: mkdir -p salida && javac -encoding UTF-8 -d salida $(find src/main/java src/test/java -name '*.java')
-      - name: Ejecutar pruebas
+        run: mkdir -p salida && javac -Xlint:all -encoding UTF-8 -d salida $(find src/main/java src/test/java -name '*.java')
+      - name: Pruebas existentes
         working-directory: ProyectoCafeteriaJava
         run: java -cp salida mx.cafeteria.PruebasProyecto
+      - name: Pruebas de pedidos
+        working-directory: ProyectoCafeteriaJava
+        run: java -cp salida mx.cafeteria.PruebasPedido
+      - name: Control negativo opcional
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.fallo_controlado }}
+        run: exit 1
+      - name: Empaquetar aplicación
+        working-directory: ProyectoCafeteriaJava
+        run: jar --create --file cafeteria-java.jar --main-class mx.cafeteria.principal.Principal -C salida mx/cafeteria
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cafeteria-java
+          path: ProyectoCafeteriaJava/cafeteria-java.jar
