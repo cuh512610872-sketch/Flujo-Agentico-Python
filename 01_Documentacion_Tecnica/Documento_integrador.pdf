@@ -1,0 +1,132 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 1296 >>
+stream
+BT /F1 11 Tf 48 790 Td 15 TL
+(SISTEMA DE PEDIDOS PARA CAFETERIA JAVA) Tj
+T* (Documento tecnico integrador | Version candidata) Tj
+T* (Ingenieria de Software) Tj
+T* (Estudiante: Diana Carolina Pacheco Granillo) Tj
+T* (Docente: Erick Renato Vega Ceron) Tj
+T* () Tj
+T* (1. Contexto y problema) Tj
+T* (El registro manual de bebidas puede generar errores de cobro.) Tj
+T* (Se propone una aplicacion de consola para seleccionar bebidas,) Tj
+T* (validar cantidades y calcular importes de forma consistente.) Tj
+T* () Tj
+T* (2. Objetivos) Tj
+T* (General: facilitar el calculo verificable de pedidos de bebidas.) Tj
+T* (Especificos: seleccionar producto, validar cantidad, calcular) Tj
+T* (subtotal, impuesto y total; comprobar reglas con pruebas.) Tj
+T* () Tj
+T* (3. Alcance y restricciones) Tj
+T* (Una bebida por operacion, entre 1 y 99 unidades; tres bebidas.) Tj
+T* (Impuesto del 16% sobre subtotal, redondeado a centavos.) Tj
+T* (Sin pagos, inventario, cuentas ni almacenamiento permanente.) Tj
+T* (Uso local con JDK 17 o superior.) Tj
+T* () Tj
+T* (4. Interesados y viabilidad) Tj
+T* (Actor principal: cajero. Interesados: estudiante y docente.) Tj
+T* (Java y GitHub permiten desarrollo y pruebas sin servidor propio.) Tj
+T* (La viabilidad se limita al prototipo academico y equipo disponible.) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 1238 >>
+stream
+BT /F1 11 Tf 48 790 Td 15 TL
+(5. Requisitos) Tj
+T* (RF01: seleccionar americano, capuchino o chocolate.) Tj
+T* (RF02: aceptar cantidades enteras de 1 a 99.) Tj
+T* (RF03: calcular subtotal, impuesto y total.) Tj
+T* (RF04: rechazar entradas invalidas y regresar al menu.) Tj
+T* (RN01: compilar con JDK 17. RN02: generar JAR ejecutable.) Tj
+T* (Ver criterios de aceptacion en SRS.md.) Tj
+T* () Tj
+T* (6. Arquitectura) Tj
+T* (Principal presenta el menu. RegistroPedido coordina entrada.) Tj
+T* (Pedido valida y calcula importes en centavos.) Tj
+T* (CreadorBebidas y fabricas concretas crean bebidas con Factory Method.) Tj
+T* (Separar calculo de consola facilita las pruebas.) Tj
+T* (Los demas patrones son demostraciones academicas independientes.) Tj
+T* () Tj
+T* (7. Datos y seguridad) Tj
+T* (Pedido contiene producto, cantidad y precio unitario.) Tj
+T* (Los datos son transitorios; no se manejan credenciales reales.) Tj
+T* (No se considera una solucion comercial segura o persistente.) Tj
+T* () Tj
+T* (8. Calidad y mantenimiento) Tj
+T* (Ejecutar pruebas de proyecto y pedidos antes de liberar.) Tj
+T* (Revisar limites, entradas invalidas y resultados de calculo.) Tj
+T* (Actualizar requisitos, pruebas y diagramas ante cada cambio.) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 1318 >>
+stream
+BT /F1 11 Tf 48 790 Td 15 TL
+(9. Gestion y despliegue) Tj
+T* (Metodologia incremental: requisitos, implementacion, pruebas,) Tj
+T* (revision y liberacion. Consultar historial de la rama entrega-final.) Tj
+T* (GitHub Actions compila con Java 17, ejecuta pruebas y genera JAR.) Tj
+T* (La publicacion final requiere revision y evidencia de ejecucion.) Tj
+T* () Tj
+T* (10. Operacion y reversion) Tj
+T* (Ejecutar java -jar cafeteria-java.jar; seleccionar opcion 28.) Tj
+T* (Para revertir, detener la version actual y ejecutar el JAR anterior) Tj
+T* (verificado. No hay datos persistentes que migrar.) Tj
+T* (Comprobar menu y registrar version y resultado de la prueba.) Tj
+T* () Tj
+T* (11. Riesgos) Tj
+T* (Entradas invalidas: validar opciones y cantidades.) Tj
+T* (Errores de calculo: usar centavos y pruebas de limites.) Tj
+T* (Perdida de pedidos: advertir que no existe persistencia.) Tj
+T* () Tj
+T* (12. Conclusiones) Tj
+T* (La separacion del calculo facilita mantenimiento y pruebas.) Tj
+T* (Para uso real se requieren persistencia, autenticacion y pagos.) Tj
+T* () Tj
+T* (13. Uso de IA y evidencias) Tj
+T* (La IA apoyo codigo y documentacion. La estudiante debe revisar,) Tj
+T* (comprender y verificar los resultados. Validacion con usuarios,) Tj
+T* (colaboracion y video requieren evidencias reales pendientes.) Tj
+ET
+endstream
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000127 00000 n 
+0000000197 00000 n 
+0000000323 00000 n 
+0000001671 00000 n 
+0000001797 00000 n 
+0000003087 00000 n 
+0000003213 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+4583
+%%EOF

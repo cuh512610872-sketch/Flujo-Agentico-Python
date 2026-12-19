@@ -1,0 +1,90 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 1168 >>
+stream
+BT /F1 11 Tf 48 790 Td 15 TL
+(MANUAL DE USUARIO | CAFETERIA JAVA) Tj
+T* (Version candidata) Tj
+T* () Tj
+T* (1. Preparacion) Tj
+T* (Instalar JDK 17 o superior. Comprobar con: java -version) Tj
+T* (Descargar cafeteria-java.jar de una ejecucion exitosa de Actions.) Tj
+T* (Abrir una terminal en la carpeta donde se guardo el archivo.) Tj
+T* (Ejecutar: java -jar cafeteria-java.jar) Tj
+T* () Tj
+T* (2. Registrar pedido) Tj
+T* (1. En el menu principal escribir 28 y presionar Enter.) Tj
+T* (2. Elegir 1 americano, 2 capuchino o 3 chocolate.) Tj
+T* (3. Escribir una cantidad entera entre 1 y 99.) Tj
+T* (4. Revisar producto, cantidad, subtotal, impuesto y total.) Tj
+T* (5. Repetir desde el menu o escribir 0 para salir.) Tj
+T* () Tj
+T* (3. Ejemplo de calculo) Tj
+T* (Si el precio unitario es $50.00 y se piden 2 unidades:) Tj
+T* (Subtotal $100.00; impuesto 16% $16.00; total $116.00.) Tj
+T* (El precio real depende de la bebida seleccionada.) Tj
+T* () Tj
+T* (4. Errores frecuentes) Tj
+T* (Opcion incorrecta: aparece un aviso; volver a intentar.) Tj
+T* (Cantidad invalida: usar un entero de 1 a 99.) Tj
+T* (Java no reconocido: instalar JDK y revisar la variable PATH.) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 942 >>
+stream
+BT /F1 11 Tf 48 790 Td 15 TL
+(5. Alcance) Tj
+T* (Los pedidos se calculan en memoria y no se guardan.) Tj
+T* (No se procesan pagos ni se controla inventario.) Tj
+T* (Otras opciones muestran ejemplos de patrones de diseno.) Tj
+T* () Tj
+T* (6. Verificacion) Tj
+T* (Desde ProyectoCafeteriaJava, compilar y ejecutar las pruebas) Tj
+T* (siguiendo las instrucciones del README principal.) Tj
+T* () Tj
+T* (7. Evidencias de uso) Tj
+T* (Pendiente: insertar capturas reales de la version final:) Tj
+T* (- Menu principal y seleccion 28.) Tj
+T* (- Pedido valido con subtotal, impuesto y total.) Tj
+T* (- Entrada invalida y mensaje mostrado.) Tj
+T* (No se incluyen capturas inventadas. Registrar fecha y version.) Tj
+T* () Tj
+T* (8. Soporte academico) Tj
+T* (Reportar errores en Issues del repositorio indicando pasos,) Tj
+T* (entrada utilizada, resultado esperado y resultado obtenido.) Tj
+T* (No publicar contrasenas ni datos personales sensibles.) Tj
+ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000000317 00000 n 
+0000001537 00000 n 
+0000001663 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+2656
+%%EOF
